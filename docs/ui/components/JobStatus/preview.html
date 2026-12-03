@@ -1,0 +1,20 @@
+<!-- @dsCard group="App" height=270 subtitle="Upload to report, and a failure" -->
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"><style>body{margin:0} .pv{padding:24px;min-height:100%} </style></head>
+<body><div class="ic-root pv">
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div class="ic-job" role="list">
+ <div class="ic-job__step is-done" role="listitem"><span class="ic-job__dot"></span><span>Video subido</span><span class="ic-job__meta">38 MB</span></div>
+ <div class="ic-job__step is-done" role="listitem"><span class="ic-job__dot"></span><span>Persona detectada</span><span class="ic-job__meta">33 PUNTOS</span></div>
+ <div class="ic-job__step is-active" role="listitem"><span class="ic-job__dot"></span><span>Midiendo reps</span><span class="ic-job__meta">REP 06</span></div>
+ <div class="ic-job__step" role="listitem"><span class="ic-job__dot"></span><span>Reporte</span><span class="ic-job__meta"></span></div>
+</div>
+<div class="ic-job" role="list">
+ <div class="ic-job__step is-done" role="listitem"><span class="ic-job__dot"></span><span>Video subido</span><span class="ic-job__meta">41 MB</span></div>
+ <div class="ic-job__step is-failed" role="listitem"><span class="ic-job__dot"></span><span><i class="ti ti-alert-triangle" aria-hidden="true"></i> No se detecta a la persona</span><span class="ic-job__meta"></span></div>
+ <p class="small" style="color:var(--ink-muted);margin:12px 0">Alejate hasta que se vea el cuerpo entero y volvé a grabar.</p>
+ <button class="ic-btn ic-btn--secondary">Grabar de nuevo</button>
+</div>
+</div>
+</div></body></html>

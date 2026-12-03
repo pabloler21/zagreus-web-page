@@ -1,0 +1,196 @@
+/* Zagreus — generated from tokens.json */
+:root, [data-theme="night"] {
+  --ground: #0d0d0d; /* Page and screen background. Night is the app's only ground; marble is the landing page's main ground. */
+  --surface: #161616; /* Cards, sheets, input fields and the video frame sitting on `ground`. */
+  --surface-raised: #222221; /* Pressed states, selected exercise tile, code blocks on the landing page. One step above `surface`. */
+  --line: #2a2a28; /* Hairline borders and dividers between rows, cards and sections. Decorative: never the only cue for a control. */
+  --line-strong: #6e6e6a; /* Borders that carry meaning: secondary button outline, input outline, focus-free control edges. Holds 3:1 on `ground` and `surface`. */
+  --texture: #262624; /* Halftone squares: the texture of empty video frames, night bands and the cover. Pattern only, never text or borders. */
+  --rep-neutral: #686864; /* Bars of reps with no flagged error (3:1 on `ground` and `surface`). Flagged bars are `signal`, much lighter on night and much darker on marble, and still carry a marker above them. */
+  --ink: #ededea; /* Primary text, headings, the score's frame and the fill of primary buttons. Reads on `ground`, `surface` and `surface-raised`. */
+  --ink-muted: #a3a39e; /* Secondary text: labels, metadata, helper text, timestamps. Reads at 4.5:1 or more on `ground`, `surface` and `surface-raised`. */
+  --on-ink: #0d0d0d; /* Text and icons on an `ink` fill (primary buttons, the inverted count tag). */
+  --signal: var(--ink); /* What was measured or needs a look: the series score, flagged reps, the main flag card fill, the focus ring and links on the web. For now an alias of `ink`: the system is monochrome, so a signal stands out by brightness, weight and shape, never by hue. Re-point this one token to bring a colour back. */
+  --on-signal: var(--on-ink); /* Text and icons on a `signal` fill (the main flag card). Alias of `on-ink`. */
+  --signal-soft: #2f2f2d; /* Quiet background for chips that count flags and for the selected rep. Pair with `signal` text. */
+  --alert: var(--ink); /* App failures only (upload failed, person not detected, key rejected). Monochrome: an alias of `ink`, so a failure is always carried by its warning icon, a square marker and a sentence, never by colour. */
+  --overlay-bone: #f4f4f1; /* Skeleton lines and joints drawn over the user's video, in both themes (the video is the ground, not the theme). */
+  --overlay-scrim: rgba(13, 13, 13, 0.62); /* Scrim under text laid over video (rep counter, timer) so it reads whatever the footage shows. */
+}
+[data-theme="marble"] {
+  --ground: #f4f4f1;
+  --surface: #ffffff;
+  --surface-raised: #eaeae6;
+  --line: #d6d6d2;
+  --line-strong: #8a8a84;
+  --texture: #dadad5;
+  --rep-neutral: #8a8a84;
+  --ink: #111111;
+  --ink-muted: #55554f;
+  --on-ink: #f4f4f1;
+  --signal: var(--ink);
+  --on-signal: var(--on-ink);
+  --signal-soft: #e1e1dc;
+  --alert: var(--ink);
+}
+:root {
+  --space-1: 4px; /* Gap between rep bars; icon to label. */
+  --space-2: 8px; /* Gap inside chips and between stacked labels. */
+  --space-3: 12px; /* Card inner padding on small cards; gap between buttons. */
+  --space-4: 16px; /* App screen side margins; card padding; gap between cards. */
+  --space-5: 24px; /* Gap between blocks on an app screen; landing card padding. */
+  --space-6: 32px; /* Gap between a landing title and its content. */
+  --space-7: 48px; /* Landing page side margins on desktop; gap between landing grid rows. */
+  --space-8: 64px; /* Landing hero top padding. */
+  --space-9: 120px; /* Vertical gap between landing sections. */
+  --radius-xs: 2px; /* Rep bars and chart marks. */
+  --radius-sm: 4px; /* Buttons, chips, flag cards, inputs. */
+  --radius-md: 8px; /* Cards, the video frame, exercise tiles, landing screenshots. */
+  --radius-lg: 20px; /* Bottom sheets in the app and the phone frame on the landing page. */
+  --radius-full: 999px; /* The record button and the progress dot. Nothing else. */
+  --tap-min: 48px; /* Minimum height and width of any tappable control in the app (used with sweaty hands, between sets). */
+  --button-lg: 56px; /* Height of the main action button on app screens. */
+  --record: 76px; /* Diameter of the record button. */
+  --content-max: 1120px; /* Max width of the landing page content column. */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --text-score-xl: 300 96px/0.9 var(--font-display); /* The series score on the report screen. One per screen, in `signal`. */
+  --text-display-1: 300 80px/0.92 var(--font-display); /* Landing hero headline. Drops to `display-2` under 600px wide. */
+  --text-display-2: 300 48px/0.95 var(--font-display); /* Landing section titles; the score in history rows (`ic-score--sm`). */
+  --text-heading: 500 28px/1.05 var(--font-display); /* App screen titles and exercise names. */
+  --text-title: 500 20px/1.1 var(--font-display); /* Flag card titles, card titles, step titles on the landing page. */
+  --text-lead: 400 19px/30px var(--font-sans); /* The landing hero's supporting paragraph and section intros. Max 60ch. */
+  --text-body: 400 16px/24px var(--font-sans); /* Default reading text in app and web: recommendations, explanations, settings. */
+  --text-body-strong: 500 16px/24px var(--font-sans); /* Emphasis inside body copy and list leads. Never a whole paragraph. */
+  --text-small: 400 14px/20px var(--font-sans); /* Helper text, footnotes, the disclaimer line. */
+  --text-label: 500 12px/16px var(--font-mono); /* Uppercase labels: series number, section numbers, button text, nav links. Always set in capitals. */
+  --text-data: 400 14px/20px var(--font-mono); /* Measured values: rep numbers, angles, durations, versions, file sizes. */
+  --text-code: 400 14px/22px var(--font-mono); /* Commands and code on the landing page, on `surface-raised`. */
+}
+.score-xl {
+  font-family: var(--font-display);
+  font-size: 96px;
+  line-height: 0.9;
+  font-weight: 300;
+  letter-spacing: -1px;
+}
+.display-1 {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 0.92;
+  font-weight: 300;
+  letter-spacing: -1.5px;
+}
+.display-2 {
+  font-family: var(--font-display);
+  font-size: 48px;
+  line-height: 0.95;
+  font-weight: 300;
+  letter-spacing: -0.5px;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lead {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+}
+.data {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("fonts/BigShouldersDisplay-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("fonts/BigShouldersDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("fonts/DMMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("fonts/DMMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}

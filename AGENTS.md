@@ -1,0 +1,108 @@
+# Intro
+
+Zagreus is an open-source mobile app (Flutter, Android first) that films one set of an exercise, counts the reps, scores each one and marks what to correct. It is a personal open-source project, licensed Apache-2.0, with no company or server behind it. This repo is only its landing page: a static, single-page site built with Astro and Tailwind CSS, served from Cloudflare on a subdomain of pablolerner.dev. The page explains what the app does and links to the code and the downloads. It does not run the product. The app lives in its own repo (URL TBD).
+
+**Status (2026-12-03):** environment set up (Astro 7, Tailwind 4, design system imported). The page itself is a placeholder. Next phase: W1 in [docs/plan.md](docs/plan.md).
+
+**Decisions that override [docs/plan.md](docs/plan.md):**
+
+- **Visuals follow the design system ("Ícor"), not the plan.** The plan's gold or bronze accents and serif titles are replaced by a monochrome system (black, white and greys, no hue) set in Big Shoulders Display, Instrument Sans and DM Mono. See [docs/ui/design-system.md](docs/ui/design-system.md).
+- **Language:** Rioplatense Spanish with voseo for now. English can come later through Astro's i18n support.
+- **Sections:** the plan and the design system list different sections. The merged order is in [docs/features/landing.md](docs/features/landing.md) and still needs the owner's confirmation.
+
+# Documentation
+
+- [docs/plan.md](docs/plan.md): the website plan, with phases W0–W3, their gates, and the open risks.
+- [docs/getting-started/development_setup.md](docs/getting-started/development_setup.md): requirements, install, and the project setup.
+- [docs/features/landing.md](docs/features/landing.md): the page's sections, the copy rules for each, and the data the page reads from the app repo.
+- [docs/ui/design-system.md](docs/ui/design-system.md): the Ícor design system (colour, type, imagery, layout, motion, logo). Read it before any visual change.
+- [docs/ui/components/](docs/ui/components/): one folder per component, each with a `README.md` (rules) and a `preview.html` (reference markup). Only some are used on the web: SiteNav, Button, DownloadPanel, StepCard, PhoneFrame, PoseOverlay, RepBars, Score, FlagCard, RepoCard and Label. The rest are app-only, and only appear on the page inside a `PhoneFrame` screen.
+- [docs/deploy.md](docs/deploy.md): CI and deploy in detail.
+
+There is no `api/`, `testing/` or `code_style.md`. The site has no API and no test suite, and the style rules live under Conventions below. Add those docs when there is something to put in them.
+
+# Code structure
+
+```
+src/
+  pages/index.astro      the only page
+  layouts/Layout.astro   <html>, <head>, global.css; sets lang="es" and data-theme="marble"
+  components/            (empty) one .astro file per design-system component, named like it (SiteNav.astro)
+  styles/
+    global.css           Tailwind + tokens + components, and maps the colour tokens into Tailwind
+    tokens.css           design tokens, copied verbatim from the design system
+    bundle.css           .ic-* component classes, copied verbatim from the design system
+    fonts/               self-hosted woff2 files used by tokens.css
+  assets/
+    brand/               app icon, face (hero), small mark (ink/bone); README with sources and rules
+    patterns/            halftone-squares.svg, the only texture
+public/                  files served as-is (favicon)
+docs/                    see Documentation
+```
+
+# CI
+
+There are no GitHub Actions yet. The only automated check is Cloudflare's build on every push to `main`: if `npm run build` fails, the push does not deploy. Run the checks under Commands yourself before you call a task done. The W1 gate (Lighthouse mobile ≥ 90 for performance and accessibility) is still checked by hand. Planned for W2: a workflow in the app repo that triggers a rebuild of this site when it publishes a release. Details are in [docs/deploy.md](docs/deploy.md).
+
+# Deploy
+
+Cloudflare builds and deploys on every push to `main` (build command `npm run build`, output `dist/`), on a subdomain of pablolerner.dev. **Not connected yet.** The plan says Cloudflare Pages, but Cloudflare now recommends Workers with static assets for new projects. The owner decides this in W1. See [docs/deploy.md](docs/deploy.md).
+
+# Commands
+
+```sh
+npm install                 # install dependencies
+npx astro dev --background  # start the dev server in the background (http://localhost:4321)
+npx astro dev status        # also: stop, logs
+npm run build               # static build into dist/
+npm run preview             # serve dist/ locally
+npm run check               # astro check: type and template diagnostics
+npm run format              # prettier --write . (with prettier-plugin-astro)
+npm run format:check        # check formatting without writing
+```
+
+Before you finish any task, run `npm run check && npm run format:check && npm run build`.
+
+# Conventions
+
+**Styling**
+
+- Use the design system first. If a component exists in [docs/ui/components/](docs/ui/components/), build it with its `ic-*` classes from `bundle.css` and follow its README. Use Tailwind only for layout: flex, grid, gap, responsive breakpoints and widths.
+- Colours come only from tokens: `bg-ground`, `bg-surface`, `text-ink`, `text-ink-muted`, `border-line` and so on. Tailwind's default palette is turned off in `global.css`, so `bg-gray-900` or `text-white` simply won't generate.
+- Spacing uses the token scale, not Tailwind's numbers: write `gap-(--space-5)` and `px-(--space-7)`, not `gap-6`. The two scales differ, because `space-5` is 24px but `gap-5` is 20px.
+- Radius: `rounded-xs`, `-sm`, `-md` and `-lg` already resolve to the design-system radii. Use `rounded-full` only for progress dots.
+- Type: use the type classes from `tokens.css`: `display-1`, `display-2`, `heading`, `title`, `lead`, `body`, `body-strong`, `small`, `label`, `data`, `code`. Do not combine Tailwind `text-*` sizes with font utilities to rebuild them.
+- Themes: the page is `marble`. A dark band is a section with `data-theme="night"`, and the tokens switch on their own. Inside a `PhoneFrame` the screen is always `night`.
+- Icons: Tabler Icons, outline only, 18px in buttons and 20px in lists, from the webfont pinned on jsDelivr (version 3.19.0, as in the component previews).
+- Images go through `astro:assets` (`<Image>`) from `src/assets/`. Every image's source and licence is recorded in the README of its folder.
+
+**Copy** (the full rules are in [docs/ui/design-system.md](docs/ui/design-system.md) → Content fundamentals)
+
+- Rioplatense Spanish with voseo ("Grabá una serie"). Sentence case everywhere. Uppercase comes only from CSS (`label`, buttons); never type it in the source.
+- Be concrete: say which rep, what moved and by how much. Scores use one decimal with a point (`7.8`); rep numbers use two digits (`07`).
+- Do not use exclamation marks, emoji, "perfecto", "increíble" or "potenciá".
+- Name errors in plain words ("El codo se adelanta"), never by rule id (`codo_adelantado`).
+
+**Code**
+
+- Ship no client JavaScript unless a feature needs it. An Astro component with a `<script>` is enough; do not add React, Vue or similar.
+- Read data at build time (GitHub releases, the app's rule YAMLs) in the component frontmatter, never in the browser.
+
+**Agent mistakes to avoid** (add a line here each time an agent gets something wrong)
+
+- (none yet)
+
+# Constraints
+
+- Do not edit `src/styles/tokens.css`, `src/styles/bundle.css` or `docs/ui/**`. They are copies of the design system. Changes go into the design system first and are copied over again.
+- Do not add colours, gradients, shadows, glows, rays or halos. The system has no hue and no shadow tokens.
+- Do not use images from games (Hades included), stock photos of people training, AI-generated faces or colour photographs. Use only your own images or public-domain ones (for example The Met Open Access, CC0), with their source recorded.
+- Do not crop the face above the eyes, recolour it, put text over it, or place `zagreus-face.png` on marble without a `ground` block behind it.
+- Do not promise injury prevention or give medical advice. The disclaimer is always the fixed wording "Esto es feedback de técnica, no consejo médico."
+- Do not list exercises or errors that are not in the app's rule YAMLs, and never hard-code that list once W2 reads it from the app repo.
+- Do not show Google Play or App Store badges before the app is published in that store. Until then, use `ic-btn--soon` with `role="note"`.
+- Do not show invented numbers (stars, users, downloads, ratings).
+- Do not add analytics other than Cloudflare Web Analytics, and do not set cookies.
+- Do not add a dependency for something a few lines can do.
+- Do not commit secrets, `.claude/settings.local.json` or the design-system zip. Do not push or deploy unless the owner asks.
+- Commits use the repo-local git identity already configured: never change `git config`, never pass `--author`. Do not mention Claude or any AI in commits or PRs (no `Co-Authored-By`, no "Generated with").

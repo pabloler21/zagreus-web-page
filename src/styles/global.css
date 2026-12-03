@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./bundle.css";
+
+/* Tailwind colours = design-system tokens only. `inline` keeps the var() so
+   data-theme="marble" / "night" on any ancestor switches them. */
+@theme inline {
+  --color-*: initial;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-texture: var(--texture);
+  --color-rep-neutral: var(--rep-neutral);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-ink: var(--on-ink);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-alert: var(--alert);
+  --color-overlay-bone: var(--overlay-bone);
+  --color-overlay-scrim: var(--overlay-scrim);
+}
