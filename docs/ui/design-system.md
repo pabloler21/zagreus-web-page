@@ -148,5 +148,6 @@ The original export of this system set the landing page on `marble`. These decis
    - **`PhoneFrame`:** the bezel is `surface-raised` with a `line-strong` border.
    - **`SiteNav`:** transparent over the cosmos.
 10. **Display font (app and web):** Coelacanth Display replaces Big Shoulders Display, semibold in the light slot and bold in the medium slot, with lining figures (see Type). The exported `tokens.css` still names Big Shoulders; on the web, `global.css` overrides it.
+11. **Arm trace on the hero (2026-12-04):** a constellation over the statue's arms, as a nod to what the app does. Fine `ink` dots draw themselves from the fist to the other arm, the joints are stars made of squares, and the elbow shows its angle in `data` over a dotted arc. It runs on a 7s loop, and is complete and still under reduced motion. There is no glow: the light comes from `ink`, motion and twinkle. See [the trace's design doc](../superpowers/specs/2026-12-04-hero-trace-design.md).
 
 The approved prototype is `.superpowers/brainstorm/*/content/pagina-completa-v6.html`, which is local and not committed.

@@ -19,6 +19,7 @@ import {
   STATUE_ALPHA,
 } from "../halftone/palette.ts";
 import { onVisible } from "../motion.ts";
+import { drawTrace, LABEL_FONT, traceJoints, type Pt } from "./trace.ts";
 
 const PHONE = "(max-width: 719.98px)";
 const RING = 620;
@@ -76,7 +77,8 @@ export async function startHeroStatue(
   let light = new Float32Array(0),
     fade = new Float32Array(0),
     halo: Float32Array = new Float32Array(0);
-  let ring: RingMote[] = [];
+  let ring: RingMote[] = [],
+    trace: Pt[] = [];
 
   function init() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -97,6 +99,10 @@ export async function startHeroStatue(
         : { heightFrac: 1, maxWidthFrac: 0.64, align: "right", margin: 1 },
     );
     const { fw, fh, fx, fy } = fit;
+    trace = traceJoints(phone).map(([gx, gy]): Pt => [
+      (fx + (gx * fw) / SW) * CELL,
+      (fy + (gy * fh) / SH) * CELL,
+    ]);
     light = new Float32Array(cols * rows);
     fade = new Float32Array(cols * rows);
     const mask = new Float32Array(cols * rows);
@@ -202,6 +208,7 @@ export async function startHeroStatue(
         }
       }
     drawRing(true);
+    drawTrace(ctx, trace, t, reduce);
   }
 
   let raf = 0,
@@ -219,8 +226,11 @@ export async function startHeroStatue(
 
   init();
   addEventListener("resize", onResize);
-  if (reduce) draw(0);
-  else {
+  if (reduce) {
+    draw(0);
+    // The angle label is text: draw again once its font is in.
+    document.fonts.load(LABEL_FONT).then(() => draw(0));
+  } else {
     onVisible(canvas, (v) => (visible = v));
     raf = requestAnimationFrame(frame);
   }
