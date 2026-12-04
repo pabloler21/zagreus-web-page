@@ -10,10 +10,9 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
   - The implementation plan, executed on branch `landing-look`: cosmos, hero statue, carving, all sections, phone layout, display font Coelacanth. Lighthouse mobile: performance 99, accessibility 100 (W1 gate met, 2026-12-03).
 - **Not done:**
   - Cloudflare is not connected yet.
-  - Placeholders still in the page: `TODO(repo)` (repo URL and command), `TODO(W2)` (APK URL, release data, the "Qué detecta hoy" list), `TODO(owner)` (the hero generator; the "nothing is uploaded" copy).
+  - Placeholders still in the page: `TODO(repo)` (repo URL and command), `TODO(W2)` (APK URL, release data, the "Qué detecta hoy" list), `TODO(owner)` (the "nothing is uploaded" copy).
 - **Next step:** the owner reviews the built page on branch `landing-look` and decides whether to merge it.
 - **Waiting on the owner:**
-  - which tool generated the hero statue;
   - the app repo URL;
   - confirmation that the app uploads nothing (for the Privacidad copy);
   - the final copy;
