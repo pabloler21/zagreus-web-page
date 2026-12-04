@@ -1,0 +1,65 @@
+---
+/** The carving column: a sticky stage whose figure carves itself as the track scrolls past. */
+---
+
+<div class="carving-track" aria-hidden="true">
+  <div class="carving-stage">
+    <canvas></canvas>
+    <div class="count data">
+      Golpe <b>00</b> <span>/ 18</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .carving-track {
+    position: relative;
+    height: 100%;
+  }
+  .carving-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .count {
+    position: absolute;
+    left: var(--space-6);
+    bottom: var(--space-5);
+    color: var(--ink);
+  }
+  .count b {
+    font-weight: 400;
+  }
+  .count span {
+    color: var(--ink-muted);
+  }
+  @media (max-width: 719.98px) {
+    .carving-stage {
+      height: 38svh;
+    }
+    .count {
+      left: var(--space-5);
+      bottom: var(--space-3);
+    }
+  }
+</style>
+
+<script>
+  import { startCarving } from "../lib/carving/carving.ts";
+  import { prefersReducedMotion } from "../lib/motion.ts";
+
+  const track = document.querySelector<HTMLElement>(".carving-track")!;
+  startCarving(
+    track.querySelector("canvas")!,
+    track,
+    track.querySelector<HTMLElement>(".count")!,
+    [0, 1, 2, 3].map((k) => `/halftone/carve-stage-${k}.png`),
+    prefersReducedMotion(),
+  );
+</script>
