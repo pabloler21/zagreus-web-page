@@ -12,6 +12,8 @@ import {
 import {
   BACKING_ALPHA,
   CELL,
+  CLOUD_STEPS,
+  ghostGrey,
   GROUND,
   squareSize,
   statueGrey,
@@ -41,6 +43,9 @@ type Chip = {
 };
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const PHONE = "(max-width: 719.98px)";
+const CHIPS = ["#ededea", "#a3a39e", "#6e6e6a"],
+  GHOST_CHIPS = [CLOUD_STEPS[3], CLOUD_STEPS[2], CLOUD_STEPS[1]];
 
 export async function startCarving(
   canvas: HTMLCanvasElement,
@@ -73,7 +78,8 @@ export async function startCarving(
     side: Uint8Array[] = [],
     solid: Uint8Array[] = [];
   let chips: Chip[] = [],
-    q = 0;
+    q = 0,
+    ghost = false;
 
   function init() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -84,12 +90,16 @@ export async function startCarving(
     cols = Math.ceil(W / CELL);
     rows = Math.ceil(H / CELL);
     const n = cols * rows;
-    const { fw, fh, fx, fy } = fitFigure(cols, rows, SW, SH, {
+    // On phones the figure sits behind the text: centred, in the cloud greys.
+    ghost = matchMedia(PHONE).matches;
+    const fit = fitFigure(cols, rows, SW, SH, {
       heightFrac: 0.9,
       maxWidthFrac: 0.92,
       align: "center",
       margin: 0,
     });
+    const { fw, fh, fx } = fit,
+      fy = ghost ? Math.round((rows - fh) / 2) : fit.fy;
     L = grids.map(() => new Float32Array(n));
     fade = new Float32Array(n);
     for (let r = 0; r < fh; r++)
@@ -206,7 +216,7 @@ export async function startCarving(
       if (d < 0.05) continue;
       const sz = squareSize(d);
       ctx.globalAlpha = STATUE_ALPHA;
-      ctx.fillStyle = edge ? "#ededea" : statueGrey(d);
+      ctx.fillStyle = ghost ? ghostGrey(d) : edge ? "#ededea" : statueGrey(d);
       ctx.fillRect(
         c * CELL + ((CELL - sz) >> 1),
         r * CELL + ((CELL - sz) >> 1),
@@ -237,7 +247,9 @@ export async function startCarving(
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       const f = p.life / p.max;
-      ctx.fillStyle = f < 0.15 ? "#ededea" : f < 0.6 ? "#a3a39e" : "#6e6e6a";
+      ctx.fillStyle = (ghost ? GHOST_CHIPS : CHIPS)[
+        f < 0.15 ? 0 : f < 0.6 ? 1 : 2
+      ];
       ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
     }
     chips = chips.filter((p) => p.life < p.max && p.y < H + 10);

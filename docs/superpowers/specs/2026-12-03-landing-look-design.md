@@ -128,7 +128,7 @@ The prototype uses Canvas 2D, drawing one grid of squares per frame and area-sam
 
 The owner chose this on 2026-12-03:
 
-- **The carving stays on screen until the end:** a sticky band at the top, about 38% of the viewport tall, with the strike counter. The sections scroll underneath it in a single column.
+- **The carving stays on screen until the end:** a sticky band at the top, about 38% of the viewport tall, with the strike counter. The sections scroll underneath it in a single column. **Replaced on 2026-12-04** by a full-screen figure behind the sections in the cloud greys, with no band or counter: see [the phone carving design](2026-12-04-phone-carving-design.md).
 - **Same behaviour as on desktop:** the same carving timing, fully carved at about 88% of the stretch.
 
 My call for the hero on phones:

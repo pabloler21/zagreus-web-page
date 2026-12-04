@@ -29,7 +29,7 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
   - **Theme:** the page is dark (`night`), a cosmos of the gods.
   - **Hero:** a marble god flexing his biceps, made of halftone squares, with cosmic dust, drifting clouds and a ring of dust around him.
   - **Arm trace (decided 2026-12-04):** over the hero statue, a constellation of fine white dots traces the arms, with stars at the joints and the elbow angle. It draws itself on a 7s loop. See [the trace's design doc](docs/superpowers/specs/2026-12-04-hero-trace-design.md).
-  - **Carving:** after the hero, a figure that carves itself out of rock stays fixed on the left until the end of the page, carved as you scroll. All sections scroll past on the right.
+  - **Carving:** after the hero, a figure that carves itself out of rock stays fixed on the left until the end of the page, carved as you scroll. All sections scroll past on the right. On phones it fills the screen behind the text in the cloud greys, with no band or counter ([design](docs/superpowers/specs/2026-12-04-phone-carving-design.md)).
   - **Grid:** the landing halftone uses a finer 6px grid.
   - **Recorded in:** the "Changes for the landing page" section of the design system.
 - **Language:** Rioplatense Spanish with voseo for now. English can come later through Astro's i18n support.

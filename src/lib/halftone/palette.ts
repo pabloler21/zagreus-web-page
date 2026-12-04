@@ -16,6 +16,10 @@ export const squareSize = (d: number): number => 1 + Math.round(d * 4);
 export const statueGrey = (d: number): string =>
   d < 0.25 ? "#4a4a47" : d < 0.5 ? "#8a8a84" : d < 0.75 ? "#bdbdb8" : "#ededea";
 
+/** The carving on phones sits behind text, so it is drawn in the cloud greys only. */
+export const ghostGrey = (d: number): string =>
+  CLOUD_STEPS[Math.min(3, Math.floor(d * 4))];
+
 const luminance = (hex: string): number => {
   const [r, g, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;

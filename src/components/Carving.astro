@@ -40,19 +40,10 @@
   .count span {
     color: var(--ink-muted);
   }
+  /* On phones the figure fills the screen behind the sections, with no counter. */
   @media (max-width: 719.98px) {
-    .carving-track {
-      z-index: 2;
-    }
-    .carving-stage {
-      height: 38svh;
-      pointer-events: auto;
-      background: var(--ground);
-      border-bottom: 1px solid var(--line);
-    }
     .count {
-      left: var(--space-5);
-      bottom: var(--space-3);
+      display: none;
     }
   }
 </style>

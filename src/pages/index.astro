@@ -52,12 +52,11 @@ import Download from "../components/sections/Download.astro";
     .scrolly > :global(*) {
       grid-area: stack;
     }
+    /* Above the carving, which sits behind them on phones. */
     .sections {
-      padding: 38svh var(--space-5) 0;
-    }
-    /* Anchors land below the sticky carving band. */
-    .sections > :global(section) {
-      scroll-margin-top: 38svh;
+      position: relative;
+      z-index: 1;
+      padding: 0 var(--space-5);
     }
     .sections :global(section),
     .sections :global(.step) {
