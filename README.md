@@ -7,4 +7,4 @@ Built with Astro and Tailwind CSS. Setup: [docs/getting-started/development_setu
 ## Credits
 
 - Brand face: The Met, "Marble bust of a youth", object 249049 (Roman, 1st–2nd century CE), Open Access CC0, rendered as a square halftone.
-- Fonts: Big Shoulders Display, Instrument Sans and DM Mono.
+- Fonts: Coelacanth Display (SIL OFL 1.1, github.com/Fuzzypeg/Coelacanth), Instrument Sans and DM Mono.

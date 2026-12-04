@@ -32,7 +32,7 @@ The same system serves two surfaces:
 
 ### Type
 
-- `display` (Big Shoulders Display, light 300 and medium 500) for numbers and titles. Light for big numbers and landing headlines (`score-xl`, `display-1`, `display-2`); medium for screen titles and card titles (`heading`, `title`).
+- `display` (Coelacanth Display, semibold and bold) for numbers and titles. Semibold for big numbers and landing headlines (`score-xl`, `display-1`, `display-2`); bold for screen titles, card titles and the wordmark (`heading`, `title`). Figures are always lining: Coelacanth defaults to old-style figures, and a measured number has to sit on the line. Coelacanth is an open-source revival (SIL OFL 1.1) of Centaur, which revives the roman Nicolas Jenson printed in Venice around 1470.
 - `sans` (Instrument Sans) for reading: `lead` on the landing page, `body`, `body-strong`, `small`.
 - `mono` (DM Mono) for anything measured or labelled: `label` (uppercase, 1.2px tracking), `data`, `code`.
 - Never set a paragraph in display or mono. Never set a number that was measured in sans.
@@ -128,7 +128,7 @@ Use Tabler Icons, outline style only, 18px in buttons, 20px in lists, inheriting
 
 - **App icon**: `assets/Brand/zagreus-app-icon.png` (1024px). The face as a black-and-white square halftone on `ground`, nothing else: no rays, no colour. Use it for the launcher, the store listings, the favicon at 32px and up, and social cards.
 - **Small mark**: a "Z" built from 13 squares on a 5×5 grid, for sizes where a face cannot be read (under 32px, the nav next to the wordmark, notification icons). Single-ink: `zagreus-mark-ink.svg` (ink `#111111`) on marble, `zagreus-mark-bone.svg` (ink `#ededea`) on night.
-- **Wordmark**: "ZAGREUS" set in Big Shoulders Display 500, uppercase, 1px tracking, in `ink`.
+- **Wordmark**: "ZAGREUS" set in Coelacanth Display bold, uppercase, 1px tracking, in `ink`.
 - Keep a clear space of half the mark's width around mark and wordmark. Don't recolour the face, add rays or a halo around it, crop it above the eyes or put text over it.
 - The bust photograph is The Met's "Marble bust of a youth" (object 249049, Roman, 1st–2nd century CE), released under Open Access (CC0). Credit it in the repo's README and the landing footer.
 
@@ -147,5 +147,6 @@ The original export of this system set the landing page on `marble`. These decis
 9. **`PhoneFrame` and `SiteNav` on `night`:**
    - **`PhoneFrame`:** the bezel is `surface-raised` with a `line-strong` border.
    - **`SiteNav`:** transparent over the cosmos.
+10. **Display font (app and web):** Coelacanth Display replaces Big Shoulders Display, semibold in the light slot and bold in the medium slot, with lining figures (see Type). The exported `tokens.css` still names Big Shoulders; on the web, `global.css` overrides it.
 
 The approved prototype is `.superpowers/brainstorm/*/content/pagina-completa-v6.html`, which is local and not committed.

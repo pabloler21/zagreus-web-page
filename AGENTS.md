@@ -24,7 +24,8 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
 
 **Decisions that override [docs/plan.md](docs/plan.md):**
 
-- **Visuals follow the design system ("Ícor"), not the plan.** The plan's gold or bronze accents and serif titles are replaced by a monochrome system (black, white and greys, no hue) set in Big Shoulders Display, Instrument Sans and DM Mono. See [docs/ui/design-system.md](docs/ui/design-system.md).
+- **Visuals follow the design system ("Ícor"), not the plan.** The plan's gold or bronze accents and serif titles are replaced by a monochrome system (black, white and greys, no hue) set in Coelacanth Display, Instrument Sans and DM Mono. See [docs/ui/design-system.md](docs/ui/design-system.md).
+- **Display font (decided 2026-12-03):** Coelacanth Display replaces Big Shoulders Display in the app and on the web: semibold for headlines and big numbers, bold for titles and the wordmark, lining figures. On the web, `global.css` overrides the exported tokens. See [the font's design doc](docs/superpowers/specs/2026-12-03-display-font-design.md).
 - **The look of the page (decided 2026-12-03):**
   - **Theme:** the page is dark (`night`), a cosmos of the gods.
   - **Hero:** a marble god flexing his biceps, made of halftone squares, with cosmic dust, drifting clouds and a ring of dust around him.
@@ -47,6 +48,7 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
   - `prototype.html`, the approved prototype; its three `<script>` blocks are the reference behaviour;
   - `halftone_prep.py`, the statue → light-grid tool;
   - `hero-torso-source.png`, the hero statue's source image.
+- [docs/superpowers/specs/2026-12-03-display-font-design.md](docs/superpowers/specs/2026-12-03-display-font-design.md): why the display font is Coelacanth, the fonts considered, and how it is wired.
 - [docs/superpowers/plans/2026-12-03-landing-look.md](docs/superpowers/plans/2026-12-03-landing-look.md): the implementation plan. It has 7 TDD tasks, with exact file names, signatures and test values.
 
 There is no `api/`, `testing/` or `code_style.md`. The site has no API, tests sit next to the code they test (`*.test.ts`), and the style rules live under Conventions below. Add those docs when there is something to put in them.
@@ -143,7 +145,9 @@ Before you finish any task, run `npm run check && npm run format:check && npm ru
   - a cosmos limited to the hero;
   - squares that are coarse or too far apart;
   - statues that clouds show through;
-  - a carving that stops before the end of the page.
+  - a carving that stops before the end of the page;
+  - generic display fonts, and fonts common in AI-made designs (Cinzel, Cormorant, Playfair Display, Fraunces, Instrument Serif, EB Garamond); also Castoro Titling, Aboreto, Marcellus and Imbue;
+  - thin display weights (Coelacanth light and normal); bold headlines are too heavy.
 
 **Agent mistakes to avoid** (add a line here each time an agent gets something wrong)
 

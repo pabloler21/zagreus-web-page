@@ -13,7 +13,7 @@
 
 **Tech Stack:** Astro 7, Tailwind 4 (layout only), TypeScript run natively by Node 24 (`node --test`), Canvas 2D, Python 3 with Pillow, NumPy and SciPy (offline asset tool only).
 
-**Spec:** [docs/superpowers/specs/2026-12-03-landing-look-design.md](../specs/2026-12-03-landing-look-design.md). The reference behaviour is in the three `<script>` blocks of [prototype.html](../specs/2026-12-03-landing-look/prototype.html). Read both. The rules come from [docs/ui/design-system.md](../../ui/design-system.md); read AGENTS.md before starting.
+**Spec:** [docs/superpowers/specs/2026-12-03-landing-look-design.md](../specs/2026-12-03-landing-look-design.md), plus [the display font](../specs/2026-12-03-display-font-design.md) for Task 5. The reference behaviour is in the three `<script>` blocks of [prototype.html](../specs/2026-12-03-landing-look/prototype.html). Read both. The rules come from [docs/ui/design-system.md](../../ui/design-system.md); read AGENTS.md before starting.
 
 ## Global Constraints
 
@@ -33,6 +33,7 @@
   - **Strikes:** 18, shown as `Golpe NN / 18`.
 - **`prefers-reduced-motion`:** the cosmos is static with no parallax. The carving follows the scroll with no easing and no chips.
 - **Phones (< 720px):** the carving is a sticky band of 38vh at the top, with the sections scrolling underneath. The hero statue sits on top at full width, with the text below.
+- **Display font:** Coelacanth Display, Semibold for `score-xl`, `display-1` and `display-2`, Bold for `heading`, `title` and the wordmark; figures always lining. It replaces Big Shoulders Display (wired in Task 5).
 - **No new runtime dependencies.** Icons come from Tabler webfont 3.19.0 on jsDelivr. Copy is Rioplatense Spanish with voseo, sentence case, no exclamation marks.
 - **Unknown data is a marked placeholder, never invented:**
   - repo URL: `TODO(repo)`;
@@ -322,7 +323,8 @@ Expected:
 **Files:**
 
 - Create: `src/lib/site.ts`, `src/lib/hero/statue.ts`, `src/components/SiteNav.astro`, `src/components/Hero.astro`
-- Modify: `src/pages/index.astro`
+- Create: `src/styles/fonts/CoelacanthDisplay-Semibold.woff2`, `src/styles/fonts/CoelacanthDisplay-Bold.woff2`, `src/styles/fonts/OFL-Coelacanth.txt`, `src/styles/fonts/README.md`
+- Modify: `src/pages/index.astro`, `src/styles/global.css`
 
 **Interfaces:**
 
@@ -337,20 +339,30 @@ Expected:
 - Produces: `loadLightGrid(url: string): Promise<LightGrid>`, exported from `statue.ts` for Task 6. It decodes a PNG through an offscreen canvas.
 - Produces: `startHeroStatue(canvas: HTMLCanvasElement, gridUrl: string, reduce: boolean): Promise<() => void>`. If loading fails, it resolves to a no-op stop.
 
-- [ ] **Step 1: Write `SiteNav.astro` from the `SiteNav` README and preview**
+- [ ] **Step 1: Wire the display font (Coelacanth)**
+
+- **Files:** take `CoelacanthDisplaySemibd.otf` and `CoelacanthDisplayBold.otf` from `interpolatedFonts/` at commit `02fa2be` of github.com/Fuzzypeg/Coelacanth, and its `LICENSE.md` as `OFL-Coelacanth.txt`. Convert both to woff2 offline (for example fontTools with brotli). The converter is not a project dependency.
+- **`README.md` in `src/styles/fonts/`:** one line per family with its source, version or commit, and licence. Big Shoulders stays because `tokens.css` still references it.
+- **`global.css`, right after `@import "./bundle.css";`:** do not edit `tokens.css` or `bundle.css`.
+  - Two `@font-face` rules, family `"Coelacanth Display"`, `font-display: swap`. Semibold goes in the `font-weight: 300` slot and Bold in the `500` slot, because those are the weights `tokens.css` and `bundle.css` ask for. Add a comment saying so.
+  - `:root, [data-theme] { --font-display: "Coelacanth Display", Georgia, serif; font-variant-numeric: lining-nums; }`
+  - `.display-1 { letter-spacing: -0.5px; }`, as on the approved prototype.
+- **Check:** run `npm run build`, then `grep -l "Coelacanth Display" dist/_astro/*.css` and `ls dist/_astro/*.woff2`. Expected: one CSS file, and both Coelacanth woff2 files.
+
+- [ ] **Step 2: Write `SiteNav.astro` from the `SiteNav` README and preview**
 
 - **Look:** transparent, `line` divider, mark `zagreus-mark-bone.svg`.
 - **Links:** `#como-funciona`, `#privacidad`, `#open-source`; GitHub → `REPO_URL`; Descargar → `#descargar`.
 - **Under 720px:** the links collapse into a menu button and "Descargar" stays.
 - **Not sticky.**
 
-- [ ] **Step 2: Write `Hero.astro`**
+- [ ] **Step 3: Write `Hero.astro`**
 
 - **Size:** `min-height: 100svh`.
 - **Desktop:** copy on the left: `display-1` "La forma correcta, medida.", `lead` "Contá tus reps y marcá tus errores de técnica, todo en tu celular.", buttons `ic-btn--primary` "Descargar APK" → `APK_URL` and `ic-btn--secondary` "Ver en GitHub" → `REPO_URL`. The canvas fills the hero.
 - **Under 720px:** the statue on top at full width, and the copy below it, over the dissolved edge.
 
-- [ ] **Step 3: Implement `startHeroStatue` from the prototype's first script**
+- [ ] **Step 4: Implement `startHeroStatue` from the prototype's first script**
 
 - **No clouds or dust** of its own: those come from the cosmos.
 - **Figure:** `fitFigure(…, { heightFrac: 1, maxWidthFrac: 0.64, align: "right", margin: 1 })` on desktop. On phones, `heightFrac: 0.62` and `maxWidthFrac: 1`, centred.
@@ -360,7 +372,7 @@ Expected:
 - **Ring:** 620 dust squares on an ellipse (`RS = fw × CELL × 0.6`, y × 0.28, tilt −0.32). The back half is drawn before the figure, the front half after.
 - **Rebuild on resize.**
 
-- [ ] **Step 4: Check it by hand**
+- [ ] **Step 5: Check it by hand**
 
 Run `npm run check && npm run build`, then the dev server.
 
@@ -368,9 +380,10 @@ Expected:
 
 - **Desktop:** the statue sits on the right, its bottom and right edges dissolve, and clouds pass behind it.
 - **Phone width (DevTools, 390px):** the statue is on top and the copy below.
+- **Font:** the headline and the wordmark are Coelacanth, and DevTools shows `font-variant-numeric: lining-nums` on `.display-1`.
 - **Failure:** rename `public/halftone/hero-torso.png` and reload. There is no console error and the text and buttons still work. Rename it back.
 
-- [ ] **Step 5: Commit** `feat: nav and hero statue`
+- [ ] **Step 6: Commit** `feat: display font, nav and hero statue`
 
 ### Task 6: Scroll-driven carving figure
 
