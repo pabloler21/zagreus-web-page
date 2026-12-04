@@ -1,0 +1,35 @@
+---
+/* TODO(W2): rows come from the app repo's rule YAMLs at build time. Never hard-code exercises or errors here. */
+---
+
+<section id="detecta" aria-labelledby="detecta-title">
+  <span class="ic-label">№ 05 · Qué detecta hoy</span>
+  <h2 id="detecta-title" class="display-2">
+    Lo que la app ya mide.
+  </h2>
+  <p class="body">
+    Los ejercicios y los errores que detecta esta versión. La lista se actualiza
+    con cada versión.
+  </p>
+  <div class="rows">
+    <div class="row title">Lista en preparación</div>
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: 140px;
+  }
+  .rows {
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+  }
+</style>

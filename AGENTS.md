@@ -2,19 +2,17 @@
 
 Zagreus is an open-source mobile app (Flutter, Android first) that films one set of an exercise, counts the reps, scores each one and marks what to correct. It is a personal open-source project, licensed Apache-2.0, with no company or server behind it. This repo is only its landing page: a static, single-page site built with Astro and Tailwind CSS, served from Cloudflare on a subdomain of pablolerner.dev. The page explains what the app does and links to the code and the downloads. It does not run the product. The app lives in its own repo (URL TBD).
 
-**Status (2026-12-03):**
+**Status (2026-12-04):**
 
 - **Done:**
   - The environment (Astro 7, Tailwind 4, the design system imported).
   - The look of the page: designed with the owner in a browser prototype, approved, and written down.
-  - The implementation plan.
+  - The implementation plan, built on branch `landing-look` and merged into `main` on 2026-12-04: cosmos, hero statue with the arm trace, carving (full screen behind the text on phones), all sections, phone layout, display font Coelacanth. Lighthouse mobile: performance 99, accessibility 100 (W1 gate met, 2026-12-03).
 - **Not done:**
-  - The page itself is still a placeholder. Nothing of the approved look is built yet.
   - Cloudflare is not connected yet.
-- **Next step:** execute [the implementation plan](docs/superpowers/plans/2026-12-03-landing-look.md), 7 tasks. Ask the owner how to run it first. The options are subagent-driven, with a review per task, or native, with one review at the end. Native was recommended; the owner has not chosen yet.
+  - Placeholders still in the page: `TODO(repo)` (repo URL and command), `TODO(W2)` (APK URL, release data, the "Qué detecta hoy" list), `TODO(owner)` (the "nothing is uploaded" copy).
+- **Next step:** connect Cloudflare, once the owner picks Pages or Workers.
 - **Waiting on the owner:**
-  - the 4 carving-stage images (same framing, own pose, side light on black);
-  - which tool generated the hero statue;
   - the app repo URL;
   - confirmation that the app uploads nothing (for the Privacidad copy);
   - the final copy;
@@ -29,7 +27,8 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
 - **The look of the page (decided 2026-12-03):**
   - **Theme:** the page is dark (`night`), a cosmos of the gods.
   - **Hero:** a marble god flexing his biceps, made of halftone squares, with cosmic dust, drifting clouds and a ring of dust around him.
-  - **Carving:** after the hero, a figure that carves itself out of rock stays fixed on the left until the end of the page, carved as you scroll. All sections scroll past on the right.
+  - **Arm trace (decided 2026-12-04):** over the hero statue, a constellation of fine white dots traces the arms, with stars at the joints and the elbow angle. It draws itself on a 7s loop. See [the trace's design doc](docs/superpowers/specs/2026-12-04-hero-trace-design.md).
+  - **Carving:** after the hero, a figure that carves itself out of rock stays fixed on the left until the end of the page, carved as you scroll. All sections scroll past on the right. On phones it fills the screen behind the text in the cloud greys, with no band or counter ([design](docs/superpowers/specs/2026-12-04-phone-carving-design.md)).
   - **Grid:** the landing halftone uses a finer 6px grid.
   - **Recorded in:** the "Changes for the landing page" section of the design system.
 - **Language:** Rioplatense Spanish with voseo for now. English can come later through Astro's i18n support.
@@ -49,6 +48,7 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
   - `halftone_prep.py`, the statue → light-grid tool;
   - `hero-torso-source.png`, the hero statue's source image.
 - [docs/superpowers/specs/2026-12-03-display-font-design.md](docs/superpowers/specs/2026-12-03-display-font-design.md): why the display font is Coelacanth, the fonts considered, and how it is wired.
+- [docs/superpowers/specs/2026-12-04-hero-trace-design.md](docs/superpowers/specs/2026-12-04-hero-trace-design.md): the arm trace over the hero statue, the three options shown and the one picked.
 - [docs/superpowers/plans/2026-12-03-landing-look.md](docs/superpowers/plans/2026-12-03-landing-look.md): the implementation plan. It has 7 TDD tasks, with exact file names, signatures and test values.
 
 There is no `api/`, `testing/` or `code_style.md`. The site has no API, tests sit next to the code they test (`*.test.ts`), and the style rules live under Conventions below. Add those docs when there is something to put in them.
@@ -83,7 +83,7 @@ src/lib/motion.ts        prefersReducedMotion, onVisible
 src/lib/site.ts          REPO_URL, APK_URL, RELEASE (placeholders until known)
 src/components/          Cosmos, SiteNav, Hero, Carving, PhoneFrame, Footer, sections/*
 public/halftone/         light-grid PNGs loaded by the canvases (hero-torso, carve-stage-0..3) + README with provenance
-tools/halftone/          prep.py and placeholder_stages.py (Python: pillow, numpy, scipy), offline only
+tools/halftone/          prep.py (Python: pillow, numpy, scipy), offline only
 ```
 
 # CI

@@ -2,6 +2,40 @@
 @import "./tokens.css";
 @import "./bundle.css";
 
+/* Display font: Coelacanth Display replaces the export's Big Shoulders Display
+   (docs/superpowers/specs/2026-12-03-display-font-design.md). tokens.css and
+   bundle.css ask for weights 300 and 500, so those slots hold the real cuts:
+   300 = Semibold (headlines, big numbers), 500 = Bold (titles, wordmark). */
+@font-face {
+  font-family: "Coelacanth Display";
+  src: url("fonts/CoelacanthDisplay-Semibold.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Coelacanth Display";
+  src: url("fonts/CoelacanthDisplay-Bold.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+:root,
+[data-theme] {
+  --font-display: "Coelacanth Display", Georgia, serif;
+  /* Coelacanth defaults to old-style figures; measured numbers sit on the line. */
+  font-variant-numeric: lining-nums;
+}
+.display-1 {
+  letter-spacing: -0.5px;
+}
+/* tokens.css: display-1 "drops to display-2 under 600px wide". */
+@media (max-width: 599.98px) {
+  .display-1 {
+    font: var(--text-display-2);
+  }
+}
+
 /* Tailwind colours = design-system tokens only. `inline` keeps the var() so
    data-theme="marble" / "night" on any ancestor switches them. */
 @theme inline {

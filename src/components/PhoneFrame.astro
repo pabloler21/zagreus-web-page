@@ -1,0 +1,18 @@
+---
+/** A phone showing a real app screen. On night: `surface-raised` bezel with a `line-strong` border. */
+---
+
+<div class="ic-phone">
+  <div class="ic-phone__screen" data-theme="night">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .ic-phone {
+    width: 280px;
+    max-width: 100%;
+    background: var(--surface-raised);
+    border: 1px solid var(--line-strong);
+  }
+</style>

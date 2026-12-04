@@ -22,6 +22,8 @@ The owner approved this layout on 2026-12-03, after reviewing the full prototype
 | 8   | Descargá: the APK from GitHub Releases; stores shown as "próximamente" until they are live                                     | DownloadPanel                                   |
 | 9   | Footer: "Esto es feedback de técnica, no consejo médico.", privacy policy, licence, credits                                    | mark + links                                    |
 
+**Status (2026-12-03):** all nine sections are built (branch `landing-look`). Still placeholders: `TODO(repo)` for the repo URL and the RepoCard command, `TODO(W2)` for the APK URL, the release meta line and the "Qué detecta hoy" list (one row reads "Lista en preparación"), and `TODO(owner)` on the Privacidad copy below.
+
 **To confirm with the app before publishing:** the plan mentions a backend, and the original `JobStatus` example said "Video subido". If the app uploads anything, the Privacidad section must say so.
 
 ## Data read from the app repo (W2)

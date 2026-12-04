@@ -1,0 +1,82 @@
+---
+import { APK_URL, REPO_URL } from "../lib/site.ts";
+---
+
+<section class="hero">
+  <div class="hero__art" aria-hidden="true">
+    <canvas></canvas>
+  </div>
+  <div class="hero__copy mx-auto flex w-full max-w-(--content-max) flex-col px-(--space-7)">
+    <h1 class="display-1">La forma correcta, medida.</h1>
+    <p class="lead">
+      Contá tus reps y marcá tus errores de técnica, todo en tu celular.
+    </p>
+    <div class="flex flex-wrap gap-(--space-3)">
+      <a class="ic-btn ic-btn--primary" href={APK_URL}>
+        Descargar APK
+      </a>
+      <a class="ic-btn ic-btn--secondary" href={REPO_URL}>
+        Ver en GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - 72px);
+    display: flex;
+  }
+  .hero__art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hero__copy {
+    position: relative;
+    justify-content: flex-end;
+    gap: var(--space-5);
+    padding-bottom: var(--space-8);
+  }
+  .hero__copy h1 {
+    max-width: 34%;
+  }
+  .hero__copy .lead {
+    max-width: min(34%, 30ch);
+    color: var(--ink-muted);
+  }
+  @media (max-width: 719.98px) {
+    .hero {
+      flex-direction: column;
+    }
+    .hero__art {
+      position: relative;
+      height: 62svh;
+    }
+    .hero__copy {
+      margin-top: calc(-1 * var(--space-8));
+      padding: 0 var(--space-5) var(--space-7);
+    }
+    .hero__copy h1,
+    .hero__copy .lead {
+      max-width: none;
+    }
+  }
+</style>
+
+<script>
+  import { startHeroStatue } from "../lib/hero/statue.ts";
+  import { prefersReducedMotion } from "../lib/motion.ts";
+
+  startHeroStatue(
+    document.querySelector<HTMLCanvasElement>(".hero__art canvas")!,
+    "/halftone/hero-torso.png",
+    prefersReducedMotion(),
+  );
+</script>

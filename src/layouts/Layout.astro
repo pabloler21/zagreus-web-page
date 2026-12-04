@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Cosmos from "../components/Cosmos.astro";
 
 interface Props {
   title: string;
@@ -13,10 +14,15 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+    />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
   <body class="ic-root">
+    <Cosmos />
     <slot />
   </body>
 </html>

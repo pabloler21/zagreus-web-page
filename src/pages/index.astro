@@ -1,9 +1,66 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import Hero from "../components/Hero.astro";
+import Carving from "../components/Carving.astro";
+import Footer from "../components/Footer.astro";
+import HowItWorks from "../components/sections/HowItWorks.astro";
+import Replay from "../components/sections/Replay.astro";
+import Detects from "../components/sections/Detects.astro";
+import Privacy from "../components/sections/Privacy.astro";
+import OpenSource from "../components/sections/OpenSource.astro";
+import Download from "../components/sections/Download.astro";
 ---
 
 <Layout title="Zagreus">
-  <main class="mx-auto max-w-(--content-max) px-(--space-7) py-(--space-8)">
-    <h1 class="display-1">Zagreus</h1>
+  <SiteNav />
+  <main>
+    <Hero />
+    <div class="scrolly">
+      <Carving />
+      <div class="sections">
+        <HowItWorks />
+        <Replay />
+        <Detects />
+        <Privacy />
+        <OpenSource />
+        <Download />
+      </div>
+    </div>
   </main>
+  <Footer />
 </Layout>
+
+<style>
+  .scrolly {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .sections {
+    padding: 0 40px;
+    min-width: 0;
+  }
+  .sections :global(.body) {
+    max-width: 38ch;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 719.98px) {
+    .scrolly {
+      grid-template-columns: 1fr;
+      grid-template-areas: "stack";
+    }
+    .scrolly > :global(*) {
+      grid-area: stack;
+    }
+    /* Above the carving, which sits behind them on phones. */
+    .sections {
+      position: relative;
+      z-index: 1;
+      padding: 0 var(--space-5);
+    }
+    .sections :global(section),
+    .sections :global(.step) {
+      padding-top: var(--space-8);
+    }
+  }
+</style>
