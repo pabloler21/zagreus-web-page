@@ -169,12 +169,15 @@ export function startCosmos(
     }
   }
 
+  const onResize = () => {
+    if (canvas.clientWidth !== W || canvas.clientHeight !== H) init();
+  };
   init();
-  addEventListener("resize", init);
+  addEventListener("resize", onResize);
   onVisible(canvas, (v) => (visible = v));
   raf = requestAnimationFrame(frame);
   return () => {
     cancelAnimationFrame(raf);
-    removeEventListener("resize", init);
+    removeEventListener("resize", onResize);
   };
 }

@@ -127,6 +127,18 @@ export async function startCarving(
     }
     solid = L.map((l) => solidMask(l, cols, rows, 3));
     chips = [];
+    const s0 = Math.min(STAGES - 2, Math.floor(q)),
+      u0 = q - s0;
+    for (let s = 0; s < STAGES - 1; s++)
+      for (let i = 0; i < n; i++)
+        side[s][i] =
+          s < s0 || q >= STAGES - 1
+            ? 1
+            : s > s0
+              ? 0
+              : blend(tau[s][i], u0) > 0.5
+                ? 1
+                : 0;
   }
 
   function progress(): number {
@@ -231,12 +243,15 @@ export async function startCarving(
     chips = chips.filter((p) => p.life < p.max && p.y < H + 10);
   }
 
+  const onResize = () => {
+    if (canvas.clientWidth !== W || canvas.clientHeight !== H) init();
+  };
   init();
-  addEventListener("resize", init);
+  addEventListener("resize", onResize);
   onVisible(canvas, (v) => (visible = v));
   raf = requestAnimationFrame(frame);
   return () => {
     cancelAnimationFrame(raf);
-    removeEventListener("resize", init);
+    removeEventListener("resize", onResize);
   };
 }

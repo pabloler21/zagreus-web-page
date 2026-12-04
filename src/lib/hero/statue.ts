@@ -212,6 +212,7 @@ export async function startHeroStatue(
     if (visible) draw((now - t0) / 1000);
   }
   const onResize = () => {
+    if (canvas.clientWidth === W && canvas.clientHeight === H) return;
     init();
     if (reduce) draw(0);
   };

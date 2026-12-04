@@ -20,7 +20,7 @@
     width: 100%;
     height: 100%;
   }
-  :global(body > :not(#cosmos)) {
+  :global(:where(body > :not(#cosmos))) {
     position: relative;
     z-index: 1;
   }

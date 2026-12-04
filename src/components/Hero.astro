@@ -25,7 +25,7 @@ import { APK_URL, REPO_URL } from "../lib/site.ts";
 <style>
   .hero {
     position: relative;
-    min-height: 100svh;
+    min-height: calc(100svh - 72px);
     display: flex;
   }
   .hero__art {
@@ -44,7 +44,7 @@ import { APK_URL, REPO_URL } from "../lib/site.ts";
     gap: var(--space-5);
     padding-bottom: var(--space-8);
   }
-  .hero__copy > * {
+  .hero__copy h1 {
     max-width: 34%;
   }
   .hero__copy .lead {
@@ -63,7 +63,7 @@ import { APK_URL, REPO_URL } from "../lib/site.ts";
       margin-top: calc(-1 * var(--space-8));
       padding: 0 var(--space-5) var(--space-7);
     }
-    .hero__copy > *,
+    .hero__copy h1,
     .hero__copy .lead {
       max-width: none;
     }
