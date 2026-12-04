@@ -2,7 +2,25 @@
 
 Zagreus is an open-source mobile app (Flutter, Android first) that films one set of an exercise, counts the reps, scores each one and marks what to correct. It is a personal open-source project, licensed Apache-2.0, with no company or server behind it. This repo is only its landing page: a static, single-page site built with Astro and Tailwind CSS, served from Cloudflare on a subdomain of pablolerner.dev. The page explains what the app does and links to the code and the downloads. It does not run the product. The app lives in its own repo (URL TBD).
 
-**Status (2026-12-03):** environment set up (Astro 7, Tailwind 4, design system imported). The page itself is a placeholder. Next phase: W1 in [docs/plan.md](docs/plan.md).
+**Status (2026-12-03):**
+
+- **Done:**
+  - The environment (Astro 7, Tailwind 4, the design system imported).
+  - The look of the page: designed with the owner in a browser prototype, approved, and written down.
+  - The implementation plan.
+- **Not done:**
+  - The page itself is still a placeholder. Nothing of the approved look is built yet.
+  - Cloudflare is not connected yet.
+- **Next step:** execute [the implementation plan](docs/superpowers/plans/2026-12-03-landing-look.md), 7 tasks. Ask the owner how to run it first. The options are subagent-driven, with a review per task, or native, with one review at the end. Native was recommended; the owner has not chosen yet.
+- **Waiting on the owner:**
+  - the 4 carving-stage images (same framing, own pose, side light on black);
+  - which tool generated the hero statue;
+  - the app repo URL;
+  - confirmation that the app uploads nothing (for the Privacidad copy);
+  - the final copy;
+  - Cloudflare Pages or Workers.
+
+  Until each arrives, the code uses a marked placeholder: `TODO(assets)`, `TODO(owner)`, `TODO(repo)` or `TODO(W2)`. Never invent the value.
 
 **Decisions that override [docs/plan.md](docs/plan.md):**
 
@@ -14,7 +32,8 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
   - **Grid:** the landing halftone uses a finer 6px grid.
   - **Recorded in:** the "Changes for the landing page" section of the design system.
 - **Language:** Rioplatense Spanish with voseo for now. English can come later through Astro's i18n support.
-- **Sections:** the plan and the design system list different sections. The merged order is in [docs/features/landing.md](docs/features/landing.md) and still needs the owner's confirmation.
+- **Sections:** the order and content were approved on 2026-12-03 and are listed in [docs/features/landing.md](docs/features/landing.md).
+- **The brightest cloud grey drops** from the prototype's `#4a4a47` to `#383836`. `ink-muted` text over it has to keep 4.5:1, and `#4a4a47` only gives 3.51:1.
 
 # Documentation
 
@@ -24,8 +43,13 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
 - [docs/ui/design-system.md](docs/ui/design-system.md): the Ícor design system (colour, type, imagery, layout, motion, logo). Read it before any visual change.
 - [docs/ui/components/](docs/ui/components/): one folder per component, each with a `README.md` (rules) and a `preview.html` (reference markup). Only some are used on the web: SiteNav, Button, DownloadPanel, StepCard, PhoneFrame, PoseOverlay, RepBars, Score, FlagCard, RepoCard and Label. The rest are app-only, and only appear on the page inside a `PhoneFrame` screen.
 - [docs/deploy.md](docs/deploy.md): CI and deploy in detail.
+- [docs/superpowers/specs/2026-12-03-landing-look-design.md](docs/superpowers/specs/2026-12-03-landing-look-design.md): the approved design of the page's look and motion. It covers the why, the options considered, every value, the phone layout, and what the owner still has to provide. The folder beside it holds:
+  - `prototype.html`, the approved prototype; its three `<script>` blocks are the reference behaviour;
+  - `halftone_prep.py`, the statue → light-grid tool;
+  - `hero-torso-source.png`, the hero statue's source image.
+- [docs/superpowers/plans/2026-12-03-landing-look.md](docs/superpowers/plans/2026-12-03-landing-look.md): the implementation plan. It has 7 TDD tasks, with exact file names, signatures and test values.
 
-There is no `api/`, `testing/` or `code_style.md`. The site has no API and no test suite, and the style rules live under Conventions below. Add those docs when there is something to put in them.
+There is no `api/`, `testing/` or `code_style.md`. The site has no API, tests sit next to the code they test (`*.test.ts`), and the style rules live under Conventions below. Add those docs when there is something to put in them.
 
 # Code structure
 
@@ -44,6 +68,20 @@ src/
     patterns/            halftone-squares.svg, the only texture
 public/                  files served as-is (favicon)
 docs/                    see Documentation
+```
+
+Planned by the implementation plan, not built yet:
+
+```
+src/lib/halftone/        noise.ts (seeded value noise), grid.ts (sampling, edge fade, masks, fitFigure), palette.ts
+src/lib/cosmos/          clouds.ts (spawn, parallax, wrap), cosmos.ts (page background canvas)
+src/lib/hero/statue.ts   hero statue canvas; also exports loadLightGrid
+src/lib/carving/         progress.ts (scroll → stages, easing, wave, chip caps), carving.ts (canvas)
+src/lib/motion.ts        prefersReducedMotion, onVisible
+src/lib/site.ts          REPO_URL, APK_URL, RELEASE (placeholders until known)
+src/components/          Cosmos, SiteNav, Hero, Carving, PhoneFrame, Footer, sections/*
+public/halftone/         light-grid PNGs loaded by the canvases (hero-torso, carve-stage-0..3) + README with provenance
+tools/halftone/          prep.py and placeholder_stages.py (Python: pillow, numpy, scipy), offline only
 ```
 
 # CI
@@ -65,9 +103,10 @@ npm run preview             # serve dist/ locally
 npm run check               # astro check: type and template diagnostics
 npm run format              # prettier --write . (with prettier-plugin-astro)
 npm run format:check        # check formatting without writing
+npm test                    # added by the plan's Task 1: node --test "src/**/*.test.ts" (Node 24 runs TypeScript natively)
 ```
 
-Before you finish any task, run `npm run check && npm run format:check && npm run build`.
+Before you finish any task, run `npm run check && npm run format:check && npm run build`, plus `npm test` once it exists.
 
 # Conventions
 
@@ -80,7 +119,8 @@ Before you finish any task, run `npm run check && npm run format:check && npm ru
 - Type: use the type classes from `tokens.css`: `display-1`, `display-2`, `heading`, `title`, `lead`, `body`, `body-strong`, `small`, `label`, `data`, `code`. Do not combine Tailwind `text-*` sizes with font utilities to rebuild them.
 - Theme: the whole page is `night`, set on `<html>`. Do not add `marble` sections.
 - Icons: Tabler Icons, outline only, 18px in buttons and 20px in lists, from the webfont pinned on jsDelivr (version 3.19.0, as in the component previews).
-- Images go through `astro:assets` (`<Image>`) from `src/assets/`. Every image's source and licence is recorded in the README of its folder.
+- Images go through `astro:assets` (`<Image>`) from `src/assets/`. Every image's source and licence is recorded in the README of its folder. The exception is the statues: they ship as light-grid PNGs in `public/halftone/`, generated offline with `tools/halftone/`, and drawn by canvases.
+- Landing halftone: a 6px grid with squares of 1–5px. Statues are drawn at 0.82 opacity over a 0.72 backing, with edges that dissolve and never show a straight edge. All values are in the design system and the plan's Global Constraints.
 
 **Copy** (the full rules are in [docs/ui/design-system.md](docs/ui/design-system.md) → Content fundamentals)
 
@@ -94,9 +134,23 @@ Before you finish any task, run `npm run check && npm run format:check && npm ru
 - Ship no client JavaScript unless a feature needs it. An Astro component with a `<script>` is enough; do not add React, Vue or similar.
 - Read data at build time (GitHub releases, the app's rule YAMLs) in the component frontmatter, never in the browser.
 
+**Working with the owner**
+
+- For anything visual, show options the owner can see before building: prototypes in the brainstorming visual companion, two or three variants side by side. The owner decides by looking, often with an annotated screenshot.
+- The owner rejected these during the design. Do not bring them back:
+  - shaking or flashing on impact;
+  - visible rectangular image edges;
+  - a cosmos limited to the hero;
+  - squares that are coarse or too far apart;
+  - statues that clouds show through;
+  - a carving that stops before the end of the page.
+
 **Agent mistakes to avoid** (add a line here each time an agent gets something wrong)
 
-- (none yet)
+- Measure before you threshold. When cutting a statue out of a photo, sample the real background and statue colours (HSV) first. Guessed thresholds cut the figure apart.
+- Statue photos only read on the grid if they are lit from the side on a plain dark background. Flat museum lighting and shiny bronze lose the muscles.
+- Inside the brainstorming companion, `.card` has `overflow: hidden` and a hover transform. Both break `position: sticky` inside it, so override them.
+- Check contrast against the brightest thing that can sit behind text (the top cloud grey), not just against `ground`.
 
 # Constraints
 

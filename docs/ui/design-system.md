@@ -47,7 +47,7 @@ On the landing page the halftone also renders the cosmos. There it uses a finer 
   - Square size is continuous (1–5px) and follows a grey ramp from `rep-neutral` up to `ink`, so muscle shading reads.
   - They are drawn at 82% opacity over a backing that hides 72% of the cosmos behind them. They look solid, yet still part of space.
   - Their edges dissolve: near the borders of the source image the squares shrink and drop out irregularly, with a wider band at the bottom. A straight image edge is never visible.
-- **Cosmic clouds** are separate, irregular clouds of dim squares (`texture` to `rep-neutral`), large (about 230–500px), at random positions, sizes and rotations, with black space between them.
+- **Cosmic clouds** are separate, irregular clouds of dim squares (`#222221` up to `#383836`, the brightest grey that keeps `ink-muted` text at 4.5:1 over it), large (about 230–500px), at random positions, sizes and rotations, with black space between them.
 - **Cosmic dust** is loose squares of 1–3px in three depths: the nearer, the larger, brighter and faster. Far stars twinkle.
 
 ### Imagery
