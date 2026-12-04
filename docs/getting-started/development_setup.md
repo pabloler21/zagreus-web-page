@@ -27,4 +27,4 @@ npx astro dev --background   # http://localhost:4321
 
 ## Updating the design system
 
-Export it again, then overwrite `src/styles/tokens.css`, `src/styles/bundle.css`, `src/styles/fonts/`, `src/assets/` and `docs/ui/` with the new files. Do not edit those copies by hand.
+Export it again, then overwrite `src/styles/tokens.css`, `src/styles/bundle.css`, `src/styles/fonts/`, `src/assets/` and `docs/ui/` with the new files. Then re-apply the "Changes for the landing page" section of `docs/ui/design-system.md`, which the original export does not have. Do not edit `tokens.css` or `bundle.css` by hand.

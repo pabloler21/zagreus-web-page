@@ -7,6 +7,12 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
 **Decisions that override [docs/plan.md](docs/plan.md):**
 
 - **Visuals follow the design system ("Ícor"), not the plan.** The plan's gold or bronze accents and serif titles are replaced by a monochrome system (black, white and greys, no hue) set in Big Shoulders Display, Instrument Sans and DM Mono. See [docs/ui/design-system.md](docs/ui/design-system.md).
+- **The look of the page (decided 2026-12-03):**
+  - **Theme:** the page is dark (`night`), a cosmos of the gods.
+  - **Hero:** a marble god flexing his biceps, made of halftone squares, with cosmic dust, drifting clouds and a ring of dust around him.
+  - **Carving:** after the hero, a figure that carves itself out of rock stays fixed on the left until the end of the page, carved as you scroll. All sections scroll past on the right.
+  - **Grid:** the landing halftone uses a finer 6px grid.
+  - **Recorded in:** the "Changes for the landing page" section of the design system.
 - **Language:** Rioplatense Spanish with voseo for now. English can come later through Astro's i18n support.
 - **Sections:** the plan and the design system list different sections. The merged order is in [docs/features/landing.md](docs/features/landing.md) and still needs the owner's confirmation.
 
@@ -26,7 +32,7 @@ There is no `api/`, `testing/` or `code_style.md`. The site has no API and no te
 ```
 src/
   pages/index.astro      the only page
-  layouts/Layout.astro   <html>, <head>, global.css; sets lang="es" and data-theme="marble"
+  layouts/Layout.astro   <html>, <head>, global.css; sets lang="es" and data-theme="night"
   components/            (empty) one .astro file per design-system component, named like it (SiteNav.astro)
   styles/
     global.css           Tailwind + tokens + components, and maps the colour tokens into Tailwind
@@ -72,7 +78,7 @@ Before you finish any task, run `npm run check && npm run format:check && npm ru
 - Spacing uses the token scale, not Tailwind's numbers: write `gap-(--space-5)` and `px-(--space-7)`, not `gap-6`. The two scales differ, because `space-5` is 24px but `gap-5` is 20px.
 - Radius: `rounded-xs`, `-sm`, `-md` and `-lg` already resolve to the design-system radii. Use `rounded-full` only for progress dots.
 - Type: use the type classes from `tokens.css`: `display-1`, `display-2`, `heading`, `title`, `lead`, `body`, `body-strong`, `small`, `label`, `data`, `code`. Do not combine Tailwind `text-*` sizes with font utilities to rebuild them.
-- Themes: the page is `marble`. A dark band is a section with `data-theme="night"`, and the tokens switch on their own. Inside a `PhoneFrame` the screen is always `night`.
+- Theme: the whole page is `night`, set on `<html>`. Do not add `marble` sections.
 - Icons: Tabler Icons, outline only, 18px in buttons and 20px in lists, from the webfont pinned on jsDelivr (version 3.19.0, as in the component previews).
 - Images go through `astro:assets` (`<Image>`) from `src/assets/`. Every image's source and licence is recorded in the README of its folder.
 
@@ -94,10 +100,15 @@ Before you finish any task, run `npm run check && npm run format:check && npm ru
 
 # Constraints
 
-- Do not edit `src/styles/tokens.css`, `src/styles/bundle.css` or `docs/ui/**`. They are copies of the design system. Changes go into the design system first and are copied over again.
+- Do not edit `src/styles/tokens.css` or `src/styles/bundle.css`. They are verbatim copies of the design system.
+- `docs/ui/**` is this site's design system. Change it only when the owner decides, and log the change under "Changes for the landing page".
 - Do not add colours, gradients, shadows, glows, rays or halos. The system has no hue and no shadow tokens.
-- Do not use images from games (Hades included), stock photos of people training, AI-generated faces or colour photographs. Use only your own images or public-domain ones (for example The Met Open Access, CC0), with their source recorded.
-- Do not crop the face above the eyes, recolour it, put text over it, or place `zagreus-face.png` on marble without a `ground` block behind it.
+- Do not use images from games (Hades included), stock photos of people training, AI-generated images of real-looking people, or colour photographs.
+- Use only these images, each with its source and licence recorded next to the file:
+  - your own;
+  - public-domain photos (CC0 or PD; search Wikimedia Commons);
+  - AI-generated statues the owner approved.
+- Do not crop the brand face above the eyes, recolour it or put text over it.
 - Do not promise injury prevention or give medical advice. The disclaimer is always the fixed wording "Esto es feedback de técnica, no consejo médico."
 - Do not list exercises or errors that are not in the app's rule YAMLs, and never hard-code that list once W2 reads it from the app repo.
 - Do not show Google Play or App Store badges before the app is published in that store. Until then, use `ic-btn--soon` with `role="note"`.
@@ -105,4 +116,5 @@ Before you finish any task, run `npm run check && npm run format:check && npm ru
 - Do not add analytics other than Cloudflare Web Analytics, and do not set cookies.
 - Do not add a dependency for something a few lines can do.
 - Do not commit secrets, `.claude/settings.local.json` or the design-system zip. Do not push or deploy unless the owner asks.
-- Commits use the repo-local git identity already configured: never change `git config`, never pass `--author`. Do not mention Claude or any AI in commits or PRs (no `Co-Authored-By`, no "Generated with").
+- Every commit in this repo is authored with `pabloo.ale1111@gmail.com`, set only in the repo-local config (`git config --local user.email`). Before committing, check that `git config --local user.email` prints that address; if it does not, set it locally. Never touch the global git config, which stays as it is, and never pass `--author`.
+- Do not mention Claude or any AI in commits or PRs (no `Co-Authored-By`, no "Generated with").

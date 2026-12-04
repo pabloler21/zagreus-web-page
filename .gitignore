@@ -27,4 +27,5 @@ pnpm-debug.log*
 .claude/settings.local.json
 .claude/scratchpad/
 .impeccable/
+.superpowers/
 *.zip
