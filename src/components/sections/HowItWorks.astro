@@ -1,0 +1,154 @@
+---
+import PhoneFrame from "../PhoneFrame.astro";
+
+const reps = [86, 82, 84, 80, 79, 76, 58, 74, 61, 72];
+const flagged = new Set([7, 9]);
+---
+
+<section id="como-funciona" aria-label="Cómo funciona">
+  <div class="step">
+    <span class="ic-label">№ 01 · Grabá</span>
+    <h2 class="display-2">Grabá una serie.</h2>
+    <p class="body">
+      Apoyá el celular de costado y hacé la serie completa, hasta un minuto.
+    </p>
+    <PhoneFrame>
+      <div class="scr">
+        <div class="cam"></div>
+        <div class="relative flex justify-between">
+          <span class="ic-tag">Curl</span>
+          <span class="ic-tag">Cámara de costado</span>
+        </div>
+        <div class="rec">
+          <div class="ic-record is-recording">
+            <span class="ic-record__btn" aria-hidden="true">
+              <span></span>
+            </span>
+            <span class="ic-record__time">00:23 / 01:00</span>
+          </div>
+        </div>
+      </div>
+    </PhoneFrame>
+  </div>
+
+  <div class="step">
+    <span class="ic-label">№ 02 · Analizá</span>
+    <h2 class="display-2">La app la analiza en tu celular.</h2>
+    <!-- TODO(owner): confirm the app uploads nothing before stating it. -->
+    <p class="body">
+      Detecta tu cuerpo, cuenta las reps y mide cada una. El video no sale del
+      teléfono.
+    </p>
+    <PhoneFrame>
+      <div class="scr">
+        <div class="heading">Analizando</div>
+        <div class="ic-job" role="list">
+          <div class="ic-job__step is-done" role="listitem">
+            <span class="ic-job__dot"></span>
+            <span>Video listo</span>
+            <span class="ic-job__meta">38 MB</span>
+          </div>
+          <div class="ic-job__step is-done" role="listitem">
+            <span class="ic-job__dot"></span>
+            <span>Persona detectada</span>
+            <span class="ic-job__meta">33 puntos</span>
+          </div>
+          <div class="ic-job__step is-active" role="listitem">
+            <span class="ic-job__dot"></span>
+            <span>Midiendo reps</span>
+            <span class="ic-job__meta">Rep 06</span>
+          </div>
+          <div class="ic-job__step" role="listitem">
+            <span class="ic-job__dot"></span>
+            <span>Reporte</span>
+            <span class="ic-job__meta"></span>
+          </div>
+        </div>
+        <p class="small muted">Tus videos quedan en este celular.</p>
+      </div>
+    </PhoneFrame>
+  </div>
+
+  <div class="step">
+    <span class="ic-label">№ 03 · Corregí</span>
+    <h2 class="display-2">Ves qué corregir, rep a rep.</h2>
+    <p class="body">
+      Una nota por serie, una barra por rep y cada error con lo que podés hacer
+      en la próxima.
+    </p>
+    <PhoneFrame>
+      <div class="scr">
+        <div class="flex justify-between">
+          <span class="ic-label">№ 02 · Curl</span>
+          <span class="ic-tag ic-tag--invert">10 reps</span>
+        </div>
+        <div class="ic-score">
+          <div class="ic-score__value">7.8</div>
+          <span class="ic-label">Nota de la serie</span>
+        </div>
+        <div>
+          <div
+            class="ic-reps"
+            role="img"
+            aria-label="Nota por rep; reps 7 y 9 marcadas"
+          >
+            {reps.map((h, i) => (
+              <div
+                class:list={["ic-rep", { "is-flagged": flagged.has(i + 1) }]}
+                style={`--h:${h}%`}
+              />
+            ))}
+          </div>
+          <div class="ic-reps__axis">
+            {reps.map((_, i) => (
+              <span class:list={{ "is-flagged": flagged.has(i + 1) }}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div class="ic-flag">
+          <div class="ic-flag__reps">Reps 07 · 09 · Δ 18°</div>
+          <div class="ic-flag__title">El codo se adelanta</div>
+          <div class="ic-flag__body">
+            Bajá el peso o apoyá la espalda en la pared.
+          </div>
+        </div>
+      </div>
+    </PhoneFrame>
+  </div>
+</section>
+
+<style>
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-top: 140px;
+  }
+  .scr {
+    position: relative;
+    height: 500px;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+  .cam {
+    position: absolute;
+    inset: 0;
+    background: var(--surface) url("../../assets/patterns/halftone-squares.svg");
+    background-size: 9px 9px;
+  }
+  .rec {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--space-5);
+    display: flex;
+    justify-content: center;
+  }
+  .muted {
+    color: var(--ink-muted);
+  }
+</style>

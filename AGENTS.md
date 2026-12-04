@@ -7,11 +7,11 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
 - **Done:**
   - The environment (Astro 7, Tailwind 4, the design system imported).
   - The look of the page: designed with the owner in a browser prototype, approved, and written down.
-  - The implementation plan.
+  - The implementation plan, executed on branch `landing-look`: cosmos, hero statue, carving, all sections, phone layout, display font Coelacanth. Lighthouse mobile: performance 99, accessibility 100 (W1 gate met, 2026-12-03).
 - **Not done:**
-  - The page itself is still a placeholder. Nothing of the approved look is built yet.
   - Cloudflare is not connected yet.
-- **Next step:** execute [the implementation plan](docs/superpowers/plans/2026-12-03-landing-look.md), 7 tasks. Ask the owner how to run it first. The options are subagent-driven, with a review per task, or native, with one review at the end. Native was recommended; the owner has not chosen yet.
+  - Placeholders still in the page: `TODO(repo)` (repo URL and command), `TODO(W2)` (APK URL, release data, the "Qué detecta hoy" list), `TODO(assets)` (the four carving stages are derived from the hero), `TODO(owner)` (the hero generator; the "nothing is uploaded" copy).
+- **Next step:** the owner reviews the built page on branch `landing-look` and decides whether to merge it.
 - **Waiting on the owner:**
   - the 4 carving-stage images (same framing, own pose, side light on black);
   - which tool generated the hero statue;

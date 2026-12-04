@@ -1,0 +1,63 @@
+---
+/* TODO(owner): confirm the app uploads nothing; this copy depends on it. */
+const facts = [
+  {
+    icon: "ti-device-mobile",
+    title: "Tu video no sale del teléfono",
+    text: "El análisis corre en el celular. No se sube nada.",
+  },
+  {
+    icon: "ti-key",
+    title: "El coach usa tu propia key",
+    text: "Si activás las recomendaciones con IA, van directo de tu celular al proveedor que elijas.",
+  },
+  {
+    icon: "ti-server-off",
+    title: "No hay servidor de Zagreus",
+    text: "No hay cuentas ni datos guardados en ningún lado que no sea tu teléfono.",
+  },
+];
+---
+
+<section id="privacidad" aria-labelledby="privacidad-title">
+  <span class="ic-label">№ 06 · Privacidad</span>
+  <h2 id="privacidad-title" class="display-2">
+    Todo queda en tu celular.
+  </h2>
+  <div class="facts">
+    {facts.map((f) => (
+      <div class="fact">
+        <i class:list={["ti", f.icon]} aria-hidden="true" />
+        <h3 class="title">{f.title}</h3>
+        <p class="small">{f.text}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: 140px;
+  }
+  .facts {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+  }
+  .fact {
+    display: grid;
+    gap: var(--space-2);
+    border-top: 1px solid var(--line-strong);
+    padding-top: var(--space-4);
+    color: var(--ink);
+  }
+  .fact i {
+    font-size: 20px;
+  }
+  .fact p {
+    color: var(--ink-muted);
+  }
+</style>

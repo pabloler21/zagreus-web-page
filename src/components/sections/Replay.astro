@@ -1,0 +1,113 @@
+---
+import PhoneFrame from "../PhoneFrame.astro";
+---
+
+<section id="repeticion" aria-labelledby="repeticion-title">
+  <span class="ic-label">№ 04 · La repetición</span>
+  <h2 id="repeticion-title" class="display-2">
+    Mirá dónde se te fue la forma.
+  </h2>
+  <p class="body">
+    Cada rep se puede volver a ver con el esqueleto encima. La articulación que
+    falló aparece más gruesa, con el ángulo medido.
+  </p>
+  <PhoneFrame>
+    <div class="replay">
+      <svg
+        viewBox="0 0 280 500"
+        width="100%"
+        height="100%"
+        aria-hidden="true"
+        stroke="currentColor"
+        fill="currentColor"
+      >
+        <g stroke-width="3" fill="none" stroke-linecap="round">
+          <line x1="150" y1="118" x2="146" y2="250"></line>
+          <line x1="146" y1="250" x2="152" y2="360"></line>
+          <line x1="152" y1="360" x2="150" y2="462"></line>
+          <line x1="150" y1="118" x2="152" y2="80"></line>
+          <line x1="150" y1="118" x2="166" y2="200"></line>
+          <circle cx="152" cy="62" r="16"></circle>
+        </g>
+        <line
+          x1="150"
+          y1="118"
+          x2="150"
+          y2="210"
+          stroke-width="2"
+          stroke-dasharray="6 6"
+        ></line>
+        <line x1="166" y1="200" x2="128" y2="150" stroke-width="7"></line>
+        <rect x="160" y="194" width="12" height="12" stroke="none"></rect>
+        <rect x="122" y="144" width="12" height="12" stroke="none"></rect>
+        <g stroke="none">
+          <circle cx="150" cy="118" r="5"></circle>
+          <circle cx="146" cy="250" r="5"></circle>
+          <circle cx="152" cy="360" r="5"></circle>
+          <circle cx="150" cy="462" r="5"></circle>
+        </g>
+      </svg>
+      <div class="hud">
+        <span class="chip">Rep 07</span>
+        <span class="chip on">Codo · Δ 18°</span>
+      </div>
+      <div class="scrub">
+        <i></i>
+      </div>
+    </div>
+  </PhoneFrame>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-top: 140px;
+  }
+  .replay {
+    position: relative;
+    height: 500px;
+    color: var(--overlay-bone);
+    background: var(--surface) url("../../assets/patterns/halftone-squares.svg");
+    background-size: 9px 9px;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+  }
+  .hud {
+    position: absolute;
+    left: var(--space-3);
+    top: var(--space-3);
+    display: flex;
+    gap: var(--space-2);
+  }
+  .chip {
+    font: var(--text-label);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--overlay-scrim);
+    color: var(--overlay-bone);
+  }
+  .chip.on {
+    background: var(--overlay-bone);
+    color: var(--ground);
+  }
+  .scrub {
+    position: absolute;
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-5);
+    height: 3px;
+    background: var(--line-strong);
+  }
+  .scrub i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 62%;
+    background: var(--overlay-bone);
+  }
+</style>

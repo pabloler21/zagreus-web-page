@@ -1,0 +1,41 @@
+---
+import { APK_URL, RELEASE, REPO_URL } from "../../lib/site.ts";
+---
+
+<section id="descargar" aria-labelledby="descargar-title">
+  <span class="ic-label">№ 08 · Descargá</span>
+  <h2 id="descargar-title" class="display-2">
+    Probala en tu próxima serie.
+  </h2>
+  <div class="ic-download">
+    <div class="ic-download__row">
+      <a class="ic-btn ic-btn--primary" href={APK_URL}>
+        <i class="ti ti-brand-android" aria-hidden="true"></i>Descargar APK
+      </a>
+      <a class="ic-btn ic-btn--secondary" href={REPO_URL}>
+        <i class="ti ti-brand-github" aria-hidden="true"></i>Ver el código
+      </a>
+      <span class="ic-btn ic-btn--soon" role="note">
+        <i class="ti ti-brand-google-play" aria-hidden="true"></i>Google Play
+        <span class="ic-btn__note">· próximamente</span>
+      </span>
+      <span class="ic-btn ic-btn--soon" role="note">
+        <i class="ti ti-brand-apple" aria-hidden="true"></i>App Store
+        <span class="ic-btn__note">· próximamente</span>
+      </span>
+    </div>
+    <div class="ic-download__meta">
+      v{RELEASE.version} · Android {RELEASE.minAndroid} · {RELEASE.size} ·
+      GitHub Releases
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding: 140px 0 120px;
+  }
+</style>
