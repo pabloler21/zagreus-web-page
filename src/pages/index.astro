@@ -1,9 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SiteNav from "../components/SiteNav.astro";
+import Hero from "../components/Hero.astro";
 ---
 
 <Layout title="Zagreus">
-  <main class="mx-auto max-w-(--content-max) px-(--space-7) py-(--space-8)">
-    <h1 class="display-1">Zagreus</h1>
+  <SiteNav />
+  <main>
+    <Hero />
   </main>
 </Layout>

@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import mark from "../assets/brand/zagreus-mark-bone.svg";
+import { REPO_URL } from "../lib/site.ts";
+
+const links = [
+  { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "#privacidad", label: "Privacidad" },
+  { href: "#open-source", label: "Open source" },
+];
+---
+
+<nav class="ic-nav" aria-label="Principal">
+  <a class="ic-nav__brand" href="/">
+    <Image src={mark} alt="" width={26} height={26} />
+    Zagreus
+  </a>
+  <div class="ic-nav__links">
+    {links.map((l) => (
+      <a href={l.href}>{l.label}</a>
+    ))}
+  </div>
+  <div class="ic-nav__actions">
+    <a class="ic-btn ic-btn--secondary github" href={REPO_URL}>
+      <i class="ti ti-brand-github" aria-hidden="true"></i>GitHub
+    </a>
+    <details class="menu">
+      <summary class="ic-btn ic-btn--secondary" aria-label="Menú">
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </summary>
+      <div class="menu__panel">
+        {links.map((l) => (
+          <a href={l.href}>{l.label}</a>
+        ))}
+        <a href={REPO_URL}>GitHub</a>
+      </div>
+    </details>
+    <a class="ic-btn ic-btn--primary" href="#descargar">
+      <i class="ti ti-download" aria-hidden="true"></i>Descargar
+    </a>
+  </div>
+</nav>
+
+<style>
+  .ic-nav {
+    background: transparent;
+  }
+  .ic-nav__brand {
+    text-transform: uppercase;
+  }
+  .menu {
+    display: none;
+    position: relative;
+  }
+  .menu summary {
+    list-style: none;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu__panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + var(--space-2));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    min-width: 200px;
+  }
+  .menu__panel a {
+    font: var(--text-label);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .menu__panel a:hover {
+    color: var(--ink);
+  }
+  @media (max-width: 719.98px) {
+    .ic-nav {
+      padding: 0 var(--space-5);
+      gap: var(--space-3);
+    }
+    .ic-nav .ic-btn {
+      padding: 0 var(--space-3);
+    }
+    .ic-nav__brand {
+      font-size: 22px;
+    }
+    .ic-nav__links,
+    .github {
+      display: none;
+    }
+    .ic-nav__actions {
+      margin-left: auto;
+    }
+    .menu {
+      display: block;
+    }
+  }
+</style>
