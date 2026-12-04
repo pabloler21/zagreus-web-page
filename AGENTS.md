@@ -2,16 +2,16 @@
 
 Zagreus is an open-source mobile app (Flutter, Android first) that films one set of an exercise, counts the reps, scores each one and marks what to correct. It is a personal open-source project, licensed Apache-2.0, with no company or server behind it. This repo is only its landing page: a static, single-page site built with Astro and Tailwind CSS, served from Cloudflare on a subdomain of pablolerner.dev. The page explains what the app does and links to the code and the downloads. It does not run the product. The app lives in its own repo (URL TBD).
 
-**Status (2026-12-03):**
+**Status (2026-12-04):**
 
 - **Done:**
   - The environment (Astro 7, Tailwind 4, the design system imported).
   - The look of the page: designed with the owner in a browser prototype, approved, and written down.
-  - The implementation plan, executed on branch `landing-look`: cosmos, hero statue, carving, all sections, phone layout, display font Coelacanth. Lighthouse mobile: performance 99, accessibility 100 (W1 gate met, 2026-12-03).
+  - The implementation plan, built on branch `landing-look` and merged into `main` on 2026-12-04: cosmos, hero statue with the arm trace, carving (full screen behind the text on phones), all sections, phone layout, display font Coelacanth. Lighthouse mobile: performance 99, accessibility 100 (W1 gate met, 2026-12-03).
 - **Not done:**
   - Cloudflare is not connected yet.
   - Placeholders still in the page: `TODO(repo)` (repo URL and command), `TODO(W2)` (APK URL, release data, the "Qué detecta hoy" list), `TODO(owner)` (the "nothing is uploaded" copy).
-- **Next step:** the owner reviews the built page on branch `landing-look` and decides whether to merge it.
+- **Next step:** connect Cloudflare, once the owner picks Pages or Workers.
 - **Waiting on the owner:**
   - the app repo URL;
   - confirmation that the app uploads nothing (for the Privacidad copy);
