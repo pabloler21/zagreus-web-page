@@ -9,9 +9,3 @@ Requires Python 3 with `pillow numpy scipy` (`pip install pillow numpy scipy`).
   ```sh
   python -I tools/halftone/prep.py docs/superpowers/specs/2026-12-03-landing-look/hero-torso-source.png public/halftone/hero-torso.png 184 160 light:0.1 0.17 0.0 0.87 1.0
   ```
-
-- **`placeholder_stages.py`** derives the four carving stages from the hero until the owner's images exist (`TODO(assets)`). It checks itself before writing:
-
-  ```sh
-  python -I tools/halftone/placeholder_stages.py public/halftone/hero-torso.png public/halftone
-  ```

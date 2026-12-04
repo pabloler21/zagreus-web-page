@@ -10,10 +10,9 @@ Zagreus is an open-source mobile app (Flutter, Android first) that films one set
   - The implementation plan, executed on branch `landing-look`: cosmos, hero statue, carving, all sections, phone layout, display font Coelacanth. Lighthouse mobile: performance 99, accessibility 100 (W1 gate met, 2026-12-03).
 - **Not done:**
   - Cloudflare is not connected yet.
-  - Placeholders still in the page: `TODO(repo)` (repo URL and command), `TODO(W2)` (APK URL, release data, the "Qué detecta hoy" list), `TODO(assets)` (the four carving stages are derived from the hero), `TODO(owner)` (the hero generator; the "nothing is uploaded" copy).
+  - Placeholders still in the page: `TODO(repo)` (repo URL and command), `TODO(W2)` (APK URL, release data, the "Qué detecta hoy" list), `TODO(owner)` (the hero generator; the "nothing is uploaded" copy).
 - **Next step:** the owner reviews the built page on branch `landing-look` and decides whether to merge it.
 - **Waiting on the owner:**
-  - the 4 carving-stage images (same framing, own pose, side light on black);
   - which tool generated the hero statue;
   - the app repo URL;
   - confirmation that the app uploads nothing (for the Privacidad copy);
@@ -83,7 +82,7 @@ src/lib/motion.ts        prefersReducedMotion, onVisible
 src/lib/site.ts          REPO_URL, APK_URL, RELEASE (placeholders until known)
 src/components/          Cosmos, SiteNav, Hero, Carving, PhoneFrame, Footer, sections/*
 public/halftone/         light-grid PNGs loaded by the canvases (hero-torso, carve-stage-0..3) + README with provenance
-tools/halftone/          prep.py and placeholder_stages.py (Python: pillow, numpy, scipy), offline only
+tools/halftone/          prep.py (Python: pillow, numpy, scipy), offline only
 ```
 
 # CI
