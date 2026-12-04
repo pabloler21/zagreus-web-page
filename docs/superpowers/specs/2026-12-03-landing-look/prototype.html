@@ -1,0 +1,704 @@
+<link rel="stylesheet" href="/files/tokens.css">
+<link rel="stylesheet" href="/files/bundle.css">
+<style>
+  @font-face { font-family: "Big Shoulders Display"; src: url("/files/BigShouldersDisplay-Light.woff2") format("woff2"); font-weight: 300; }
+  @font-face { font-family: "Big Shoulders Display"; src: url("/files/BigShouldersDisplay-Medium.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Instrument Sans"; src: url("/files/InstrumentSans-Regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Instrument Sans"; src: url("/files/InstrumentSans-Medium.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "DM Mono"; src: url("/files/DMMono-Regular.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Mono"; src: url("/files/DMMono-Medium.woff2") format("woff2"); font-weight: 500; }
+  .pg { background: #0d0d0d; border-radius: 8px; overflow: clip; }
+  .hero { position: relative; height: min(760px, calc(100vh - 110px)); }
+  .hero canvas, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero-copy { position: absolute; left: 44px; top: 32px; bottom: 48px; display: flex; flex-direction: column; color: #ededea; max-width: 34%; pointer-events: none; }
+  .word { font: 500 18px/1 "Big Shoulders Display", sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .h1 { font: 300 72px/0.92 "Big Shoulders Display", sans-serif; letter-spacing: -1.5px; margin-top: auto; }
+  .lead { font: 400 17px/26px "Instrument Sans", system-ui, sans-serif; color: #a3a39e; margin-top: 18px; max-width: 30ch; }
+  .btns { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .scrolly { display: grid; grid-template-columns: 1fr 1fr; }
+  .sc-left { position: relative; }
+  .stage { position: sticky; top: 0; height: min(760px, calc(100vh - 110px)); overflow: hidden; }
+  .count { position: absolute; left: 28px; bottom: 24px; font: 400 14px/20px "DM Mono", monospace; color: #ededea; }
+  .count span { color: #a3a39e; }
+  .step { min-height: min(760px, calc(100vh - 110px)); display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 48px 40px; color: #ededea; }
+  .step .ic-label { color: #a3a39e; }
+  .h2 { font: 300 48px/0.95 "Big Shoulders Display", sans-serif; letter-spacing: -0.5px; }
+  .body { font: 400 16px/24px "Instrument Sans", system-ui, sans-serif; color: #a3a39e; max-width: 38ch; }
+  .ic-phone { background: #222221; border: 1px solid #6e6e6a; width: 280px; }
+  .scr { height: 500px; position: relative; display: grid; align-content: start; gap: 12px; padding: 16px; }
+  .cam { position: absolute; inset: 0; background: #161616 url("/files/halftone-squares.svg"); background-size: 9px 9px; }
+  .rest { padding: 64px 44px; color: #6e6e6a; font: 400 14px/20px "DM Mono", monospace; text-align: center; }
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  .ic-nav { position: relative; z-index: 2; background: #0d0d0d; }
+  .ic-nav__brand { font-size: 22px; }
+  .hero-copy { top: 24px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 48px; }
+  .sec { padding: 120px 0 0; }
+  .sec .ic-label { color: #a3a39e; }
+  .sec .h2 { margin-top: 14px; }
+  .sec .body { margin-top: 16px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .ex { font: 400 12px/16px "DM Mono", monospace; color: #6e6e6a; border: 1px dashed #4a4a47; border-radius: 4px; padding: 2px 6px; margin-left: 8px; vertical-align: middle; }
+  .rows { margin-top: 32px; border-top: 1px solid #2a2a28; }
+  .row { display: grid; grid-template-columns: 220px 180px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #2a2a28; align-items: baseline; }
+  .row .title { color: #ededea; }
+  .row .data { color: #a3a39e; }
+  .row .errs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .row.soon .title, .row.soon .data { color: #6e6e6a; }
+  .facts3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .fact { border-top: 1px solid #6e6e6a; padding-top: 16px; color: #ededea; }
+  .fact i { font-size: 20px; color: #ededea; }
+  .fact .title { margin-top: 12px; }
+  .fact p { margin-top: 8px; color: #a3a39e; }
+  .final { padding: 120px 0; }
+  .foot { border-top: 1px solid #2a2a28; padding: 32px 0 40px; display: flex; gap: 24px; align-items: center; color: #a3a39e; flex-wrap: wrap; }
+  .foot .small { margin-right: auto; }
+  .foot a { color: #a3a39e; font: 500 12px/16px "DM Mono", monospace; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; }
+  .replay { position: relative; height: 500px; background: #161616 url("/files/halftone-squares.svg"); background-size: 9px 9px; }
+  .hud { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; }
+  .chip { font: 500 12px/16px "DM Mono", monospace; letter-spacing: 1.2px; text-transform: uppercase; padding: 4px 8px; border-radius: 4px; background: rgba(13,13,13,.62); color: #f4f4f1; }
+  .chip.on { background: #f4f4f1; color: #0d0d0d; }
+  .scrub { position: absolute; left: 16px; right: 16px; bottom: 20px; height: 3px; background: rgba(244,244,241,.3); }
+  .scrub i { position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: #f4f4f1; }
+</style>
+
+<style>
+  .pg { position: relative; }
+  #cosmos { position: sticky; top: 0; z-index: 0; pointer-events: none; }
+  #cosmos canvas { width: 100%; height: 100%; display: block; }
+  .pg > *:not(#cosmos) { position: relative; z-index: 1; }
+  .ic-nav { background: transparent; }
+</style>
+<style>
+  .sc-right .sec { padding: 140px 40px 0; }
+  .sc-right .two { grid-template-columns: 1fr; gap: 32px; }
+  .sc-right .row { grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .sc-right .row .errs { grid-column: 1 / -1; }
+  .sc-right .facts3 { grid-template-columns: 1fr; gap: 24px; }
+  .sc-right .final { padding: 140px 40px 120px; }
+  .sc-right .ic-repo__code { font-size: 13px; }
+</style>
+<h2>Grano más fino: grilla de 6px</h2>
+<p class="subtitle">Nubes y esculturas con cuadrados más finos y más juntos: grilla de 6px en vez de 9px, cuadrados de hasta 5px con 1px de separación. Formas y velocidades en pantalla iguales. Textos provisorios; lo marcado como <span class="ex">ejemplo</span> sale de la app o del repo en la web real.</p>
+
+<div class="pg ic-root" data-theme="night">
+  <div id="cosmos"><canvas></canvas></div>
+  <nav class="ic-nav"><a class="ic-nav__brand" href="#"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" aria-hidden="true" viewBox="0 0 64 64"><rect x="2.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="14.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="26.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="38.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="50.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="2.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="14.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="26.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="38.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="50.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="38.5" y="14.5" width="11" height="11" fill="currentColor"/><rect x="26.5" y="26.5" width="11" height="11" fill="currentColor"/><rect x="14.5" y="38.5" width="11" height="11" fill="currentColor"/></svg>ZAGREUS</a><div class="ic-nav__links"><a href="#">Cómo funciona</a><a href="#">Privacidad</a><a href="#">Open source</a></div><div class="ic-nav__actions"><a class="ic-btn ic-btn--secondary" href="#"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a><a class="ic-btn ic-btn--primary" href="#"><i class="ti ti-download" aria-hidden="true"></i>Descargar</a></div></nav>
+  <section class="hero">
+    <canvas data-fig="/files/fig3-flex.png" data-nebula="0" data-dust="0" data-thr="0" data-rmin="0.4"></canvas>
+    <div class="hero-copy">
+      
+      <div class="h1">La forma correcta, medida.</div>
+      <div class="lead">Contá tus reps y marcá tus errores de técnica, todo en tu celular.</div>
+      <div class="btns"><span class="ic-btn ic-btn--primary">Descargar APK</span><span class="ic-btn ic-btn--secondary">Ver en GitHub</span></div>
+    </div>
+  </section>
+
+  <section class="scrolly">
+    <div class="sc-left">
+      <div class="stage">
+        <canvas data-mode="fall" data-drive="scroll"></canvas>
+        <div class="count">Golpe <b>00</b> <span>/ 18</span></div>
+      </div>
+    </div>
+    <div class="sc-right">
+      <div class="step">
+        <span class="ic-label">№ 01 · Grabá</span>
+        <div class="h2">Grabá una serie.</div>
+        <p class="body">Apoyá el celular de costado y hacé la serie completa, hasta un minuto.</p>
+        <div class="ic-phone"><div class="ic-phone__screen" data-theme="night"><div class="scr">
+          <div class="cam"></div>
+          <div style="position:relative;display:flex;justify-content:space-between"><span class="ic-tag">Curl</span><span class="ic-tag">Cámara de costado</span></div>
+          <div style="position:absolute;left:0;right:0;bottom:24px;display:flex;justify-content:center"><div class="ic-record is-recording"><span class="ic-record__btn" aria-hidden="true"><span></span></span><span class="ic-record__time">00:23 / 01:00</span></div></div>
+        </div></div></div>
+      </div>
+      <div class="step">
+        <span class="ic-label">№ 02 · Analizá</span>
+        <div class="h2">La app la analiza en tu celular.</div>
+        <p class="body">Detecta tu cuerpo, cuenta las reps y mide cada una. El video no sale del teléfono.</p>
+        <div class="ic-phone"><div class="ic-phone__screen" data-theme="night"><div class="scr">
+          <div class="heading" style="margin-top:8px">Analizando</div>
+          <div class="ic-job" role="list">
+            <div class="ic-job__step is-done" role="listitem"><span class="ic-job__dot"></span><span>Video listo</span><span class="ic-job__meta">38 MB</span></div>
+            <div class="ic-job__step is-done" role="listitem"><span class="ic-job__dot"></span><span>Persona detectada</span><span class="ic-job__meta">33 puntos</span></div>
+            <div class="ic-job__step is-active" role="listitem"><span class="ic-job__dot"></span><span>Midiendo reps</span><span class="ic-job__meta">Rep 06</span></div>
+            <div class="ic-job__step" role="listitem"><span class="ic-job__dot"></span><span>Reporte</span><span class="ic-job__meta"></span></div>
+          </div>
+          <p class="small" style="color:#a3a39e;margin-top:8px">Tus videos quedan en este celular.</p>
+        </div></div></div>
+      </div>
+      <div class="step">
+        <span class="ic-label">№ 03 · Corregí</span>
+        <div class="h2">Ves qué corregir, rep a rep.</div>
+        <p class="body">Una nota por serie, una barra por rep y cada error con lo que podés hacer en la próxima.</p>
+        <div class="ic-phone"><div class="ic-phone__screen" data-theme="night"><div class="scr">
+          <div style="display:flex;justify-content:space-between"><span class="ic-label">№ 02 · Curl</span><span class="ic-tag ic-tag--invert">10 reps</span></div>
+          <div class="ic-score"><div class="ic-score__value">7.8</div><span class="ic-label">Nota de la serie</span></div>
+          <div><div class="ic-reps" role="img" aria-label="Nota por rep; reps 7 y 9 marcadas"><div class="ic-rep" style="--h:86%"></div><div class="ic-rep" style="--h:82%"></div><div class="ic-rep" style="--h:84%"></div><div class="ic-rep" style="--h:80%"></div><div class="ic-rep" style="--h:79%"></div><div class="ic-rep" style="--h:76%"></div><div class="ic-rep is-flagged" style="--h:58%"></div><div class="ic-rep" style="--h:74%"></div><div class="ic-rep is-flagged" style="--h:61%"></div><div class="ic-rep" style="--h:72%"></div></div><div class="ic-reps__axis"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span class="is-flagged">07</span><span>08</span><span class="is-flagged">09</span><span>10</span></div></div>
+          <div class="ic-flag"><div class="ic-flag__reps">Reps 07 · 09 · Δ 18°</div><div class="ic-flag__title">El codo se adelanta</div><div class="ic-flag__body">Bajá el peso o apoyá la espalda en la pared.</div></div>
+        </div></div></div>
+      </div>
+
+    <section class="sec two">
+      <div>
+        <span class="ic-label">№ 04 · La repetición</span>
+        <div class="h2">Mirá dónde se te fue la forma.</div>
+        <p class="body">Cada rep se puede volver a ver con el esqueleto encima. La articulación que falló aparece más gruesa, con el ángulo medido.</p>
+      </div>
+      <div style="display:flex;justify-content:center"><div class="ic-phone"><div class="ic-phone__screen" data-theme="night"><div class="replay"><svg viewBox="0 0 280 500" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true">
+  <g stroke="#f4f4f1" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="150" y1="118" x2="146" y2="250"/>
+    <line x1="146" y1="250" x2="152" y2="360"/><line x1="152" y1="360" x2="150" y2="462"/>
+    <line x1="150" y1="118" x2="152" y2="80"/>
+  </g>
+  <circle cx="152" cy="62" r="16" stroke="#f4f4f1" stroke-width="3" fill="none"/>
+  <line x1="150" y1="118" x2="166" y2="200" stroke="#f4f4f1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="150" y1="118" x2="150" y2="210" stroke="#f4f4f1" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="166" y1="200" x2="128" y2="150" stroke="#f4f4f1" stroke-width="7"/>
+  <rect x="160" y="194" width="12" height="12" fill="#f4f4f1"/><rect x="122" y="144" width="12" height="12" fill="#f4f4f1"/>
+  <g fill="#f4f4f1"><circle cx="150" cy="118" r="5"/><circle cx="146" cy="250" r="5"/><circle cx="152" cy="360" r="5"/><circle cx="150" cy="462" r="5"/></g>
+</svg><div class="hud"><span class="chip">Rep 07</span><span class="chip on">Codo · Δ 18°</span></div><div class="scrub"><i></i></div></div></div></div></div>
+    </section>
+
+    <section class="sec">
+      <span class="ic-label">№ 05 · Qué detecta hoy</span>
+      <div class="h2">Lo que la app ya mide.<span class="ex">ejemplo</span></div>
+      <p class="body">Los ejercicios y los errores que detecta esta versión. La lista se actualiza con cada versión.</p>
+      <div class="rows">
+        <div class="row"><span class="title">Curl de bíceps</span><span class="data">Cámara de costado</span><span class="errs"><span class="ic-tag">El codo se adelanta</span><span class="ic-tag">Rango incompleto</span><span class="ic-tag">Balanceo del torso</span></span></div>
+        <div class="row"><span class="title">Press militar</span><span class="data">Cámara de frente</span><span class="errs"><span class="ic-tag">Espalda arqueada</span><span class="ic-tag">Codos abiertos</span></span></div>
+        <div class="row soon"><span class="title">Sentadilla</span><span class="data">Próximamente</span><span class="errs"></span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="ic-label">№ 06 · Privacidad</span>
+      <div class="h2">Todo queda en tu celular.</div>
+      <div class="facts3">
+        <div class="fact"><i class="ti ti-device-mobile" aria-hidden="true"></i><div class="title">Tu video no sale del teléfono</div><p class="small">El análisis corre en el celular. No se sube nada.</p></div>
+        <div class="fact"><i class="ti ti-key" aria-hidden="true"></i><div class="title">El coach usa tu propia key</div><p class="small">Si activás las recomendaciones con IA, van directo de tu celular al proveedor que elijas.</p></div>
+        <div class="fact"><i class="ti ti-server-off" aria-hidden="true"></i><div class="title">No hay servidor de Zagreus</div><p class="small">No hay cuentas ni datos guardados en ningún lado que no sea tu teléfono.</p></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <span class="ic-label">№ 07 · Open source</span>
+      <div class="h2">Las reglas están a la vista.</div>
+      <p class="body">Lo que juzga tu técnica son reglas abiertas: podés leerlas, cambiarlas y proponer nuevas.</p>
+      <div class="ic-repo" style="margin-top:32px">
+        <div class="ic-repo__head"><span class="ic-repo__path"><i class="ti ti-brand-github" aria-hidden="true"></i> pabloler21/zagreus</span><span class="ic-tag">Apache-2.0</span><a class="ic-btn ic-btn--secondary" href="#">Abrir repo</a></div>
+        <div class="ic-repo__code"><span class="c"># correr el análisis sobre tu propio video</span>
+git clone https://github.com/pabloler21/zagreus
+cd zagreus/analysis && uv run zagreus analyze curl.mp4</div>
+        <div class="ic-repo__facts"><div class="ic-repo__fact"><span class="ic-label">Reglas</span><b>YAML abiertos</b></div><div class="ic-repo__fact"><span class="ic-label">Pose</span><b>MediaPipe</b></div><div class="ic-repo__fact"><span class="ic-label">App</span><b>Flutter</b></div><div class="ic-repo__fact"><span class="ic-label">Coach</span><b>Tu propia key</b></div></div>
+      </div>
+      <p style="margin-top:8px"><span class="ex">ejemplo: repo y comando reales en la web</span></p>
+    </section>
+
+    <section class="final">
+      <span class="ic-label">№ 08 · Descargá</span>
+      <div class="h2" style="margin:14px 0 24px">Probala en tu próxima serie.</div>
+      <div class="ic-download">
+        <div class="ic-download__row">
+          <a class="ic-btn ic-btn--primary" href="#"><i class="ti ti-brand-android" aria-hidden="true"></i>Descargar APK</a>
+          <a class="ic-btn ic-btn--secondary" href="#"><i class="ti ti-brand-github" aria-hidden="true"></i>Ver el código</a>
+          <span class="ic-btn ic-btn--soon" role="note"><i class="ti ti-brand-google-play" aria-hidden="true"></i>Google Play <span class="ic-btn__note">· próximamente</span></span>
+          <span class="ic-btn ic-btn--soon" role="note"><i class="ti ti-brand-apple" aria-hidden="true"></i>App Store <span class="ic-btn__note">· próximamente</span></span>
+        </div>
+        <div class="ic-download__meta">V0.3.0 · ANDROID 10+ · 24 MB · GITHUB RELEASES <span class="ex">ejemplo</span></div>
+      </div>
+    </section>
+
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer class="foot">
+      <span style="color:#ededea"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" aria-hidden="true" viewBox="0 0 64 64"><rect x="2.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="14.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="26.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="38.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="50.5" y="2.5" width="11" height="11" fill="currentColor"/><rect x="2.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="14.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="26.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="38.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="50.5" y="50.5" width="11" height="11" fill="currentColor"/><rect x="38.5" y="14.5" width="11" height="11" fill="currentColor"/><rect x="26.5" y="26.5" width="11" height="11" fill="currentColor"/><rect x="14.5" y="38.5" width="11" height="11" fill="currentColor"/></svg></span>
+      <span class="small">Esto es feedback de técnica, no consejo médico.</span>
+      <a href="#">Privacidad</a><a href="#">Licencia Apache-2.0</a><a href="#">Créditos</a>
+    </footer>
+  </div>
+</div>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // fast value noise from a permutation table
+  const P = new Uint8Array(512), R = new Float32Array(256);
+  { let s = 1337; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; for (let i = 0; i < 256; i++) R[i] = rnd(); }
+  const hs = (i, j, k) => R[P[P[P[i & 255] + (j & 255)] + (k & 255)]];
+  function noise(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    const xf = x - xi, yf = y - yi, zf = z - zi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+    const a = hs(xi, yi, zi), b = hs(xi + 1, yi, zi), c = hs(xi, yi + 1, zi), d = hs(xi + 1, yi + 1, zi);
+    const e = hs(xi, yi, zi + 1), f = hs(xi + 1, yi, zi + 1), g = hs(xi, yi + 1, zi + 1), h = hs(xi + 1, yi + 1, zi + 1);
+    const l1 = a + (b - a) * u, l2 = c + (d - c) * u, l3 = e + (f - e) * u, l4 = g + (h - g) * u;
+    const m1 = l1 + (l2 - l1) * v, m2 = l3 + (l4 - l3) * v;
+    return m1 + (m2 - m1) * w;
+  }
+  function fbm(x, y, z) { return (noise(x, y, z) * 0.5 + noise(x * 2.03, y * 2.03, z * 2.03) * 0.25 + noise(x * 4.1, y * 4.1, z * 4.1) * 0.125) / 0.875; }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sm = (e0, e1, x) => { const k = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+  const edgeFade = (u, w) => sm(0, 0.08, u) * sm(0, 0.12, 1 - u) * sm(0, 0.05, w) * sm(0, 0.24, 1 - w);
+
+  const CELL = 6;
+  const HALO = ["#0d0d0d", "#2e2e2c", "#4a4a47"];
+  const NEB = ["#0d0d0d", "#222221", "#2e2e2c", "#3a3a38", "#4a4a47"];
+  const grey = (d) => d < 0.25 ? "#4a4a47" : d < 0.5 ? "#8a8a84" : d < 0.75 ? "#bdbdb8" : "#ededea";
+  const sq = (ctx, x, y, s) => ctx.fillRect(x + ((CELL - s) >> 1), y + ((CELL - s) >> 1), s, s);
+
+  function boxBlur(src, cols, rows, rad) {
+    const tmp = new Float32Array(src.length), out = new Float32Array(src.length);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      let s = 0, n = 0;
+      for (let k = -rad; k <= rad; k++) { const cc = c + k; if (cc >= 0 && cc < cols) { s += src[r * cols + cc]; n++; } }
+      tmp[r * cols + c] = s / n;
+    }
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      let s = 0, n = 0;
+      for (let k = -rad; k <= rad; k++) { const rr = r + k; if (rr >= 0 && rr < rows) { s += tmp[rr * cols + c]; n++; } }
+      out[r * cols + c] = s / n;
+    }
+    return out;
+  }
+
+  function start(cv, img) {
+    const neb = cv.dataset.nebula, withNebula = neb !== "0", nDust = +cv.dataset.dust, THR = +cv.dataset.thr, RMIN = +cv.dataset.rmin;
+    const ctx = cv.getContext("2d");
+    const off = document.createElement("canvas");
+    off.width = img.naturalWidth; off.height = img.naturalHeight;
+    const octx = off.getContext("2d"); octx.drawImage(img, 0, 0);
+    const SW = off.width, SH = off.height, px = octx.getImageData(0, 0, SW, SH).data;
+    const I = new Float64Array((SW + 1) * (SH + 1));
+    for (let y = 0; y < SH; y++) { let row = 0; for (let x = 0; x < SW; x++) { row += px[(y * SW + x) * 4] / 255; I[(y + 1) * (SW + 1) + x + 1] = I[y * (SW + 1) + x + 1] + row; } }
+    const area = (x0, y0, x1, y1) => (I[y1 * (SW + 1) + x1] - I[y0 * (SW + 1) + x1] - I[y1 * (SW + 1) + x0] + I[y0 * (SW + 1) + x0]) / Math.max(1, (x1 - x0) * (y1 - y0));
+    let fadeA; let W, H, cols, rows, light, halo, ring, dust, clouds, fx, fy, FW, FH, visible = true;
+
+    function init() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL);
+      FH = rows; FW = Math.round(FH * SW / SH);
+      const maxW = Math.round(cols * 0.64);
+      if (FW > maxW) { FW = maxW; FH = Math.round(FW * SH / SW); }
+      fx = cols - FW - 1; fy = rows - FH;
+      light = new Float32Array(cols * rows); fadeA = new Float32Array(cols * rows);
+      const mask = new Float32Array(cols * rows);
+      for (let r = 0; r < FH; r++) for (let c = 0; c < FW; c++) {
+        const gc = fx + c, gr = fy + r;
+        if (gc < 0 || gc >= cols || gr < 0 || gr >= rows) continue;
+        const fe = edgeFade((c + 0.5) / FW, (r + 0.5) / FH);
+        let v = area(Math.floor(c * SW / FW), Math.floor(r * SH / FH), Math.ceil((c + 1) * SW / FW), Math.ceil((r + 1) * SH / FH)) * fe;
+        if (hs(c, r, 5) > fe * 1.25) v = 0;
+        light[gr * cols + gc] = v; fadeA[gr * cols + gc] = fe; mask[gr * cols + gc] = v > 0.02 ? 1 : 0;
+      }
+      let b = mask;
+      for (let i = 0; i < 3; i++) b = boxBlur(b, cols, rows, 6);
+      halo = b;
+      ring = [];
+      for (let i = 0; i < 620; i++) {
+        const z = Math.random(), depth = z < 0.6 ? 0 : z < 0.9 ? 1 : 2;
+        ring.push({ th: Math.random() * Math.PI * 2, R: 0.82 + Math.random() * 0.38 + (Math.random() < 0.25 ? Math.random() * 0.5 : 0),
+          s: [1, 2, 3][depth], col: ["#4a4a47", "#8a8a84", "#ededea"][depth], w: 0.05 + depth * 0.02 + Math.random() * 0.02 });
+      }
+      clouds = [];
+      for (let i = 0; i < 7; i++) clouds.push(newCloud(true));
+      dust = [];
+      for (let i = 0; i < nDust; i++) {
+        const z = Math.random(), depth = z < 0.6 ? 0 : z < 0.9 ? 1 : 2;
+        dust.push({ x: Math.random() * W, y: Math.random() * H, depth, ph: Math.random() * 7, f: 0.5 + Math.random() * 1.5 });
+      }
+    }
+    function newCloud(anywhere) {
+      let best = null;
+      for (let tries = 0; tries < 30; tries++) {
+        const rx = 13 + Math.pow(Math.random(), 1.2) * 15, ry = rx * (0.5 + Math.random() * 0.5);
+        const k = { rx, ry, rot: Math.random() * Math.PI, x: Math.random() * cols, y: anywhere ? Math.random() * rows : rows + rx + 2 + Math.random() * 20,
+          vy: 0.25 + Math.random() * 0.6, vx: (Math.random() - 0.5) * 0.5, seed: Math.random() * 100 };
+        const clear = clouds.every((o) => Math.hypot(o.x - k.x, (o.y - k.y) * 1.2) > (o.rx + k.rx) * 0.85);
+        if (clear) return k;
+        best = k;
+      }
+      return best;
+    }
+    init(); addEventListener("resize", init);
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(cv);
+
+    const SPEED = [7, 14, 24], SIZE = [1, 2, 2], COL = ["#3a3a38", "#6e6e6a", "#bdbdb8"];
+    function moveDust(dt, t) {
+      for (const p of dust) {
+        const a = noise(p.x * 0.0035, p.y * 0.0035, t * 0.04) * Math.PI * 4;
+        const sp = SPEED[p.depth];
+        p.x += (Math.cos(a) * sp * 0.8) * dt;
+        p.y += (Math.sin(a) * sp * 0.8 - sp * 0.55) * dt;
+        if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
+        if (p.y > H + 4) p.y = -4;
+        if (p.x < -4) p.x = W + 4; else if (p.x > W + 4) p.x = -4;
+      }
+    }
+    function drawDust(depths, t) {
+      for (const p of dust) {
+        if (!depths.includes(p.depth)) continue;
+        let col = COL[p.depth], s = SIZE[p.depth];
+        if (p.depth === 2) {
+          const tw = 0.5 + 0.5 * Math.sin(t * p.f + p.ph);
+          col = tw > 0.6 ? "#ededea" : "#8a8a84"; s = tw > 0.6 ? 3 : 2;
+          if (p.x < W * 0.4) col = "#6e6e6a"; // calmer behind the headline
+        }
+        ctx.fillStyle = col; ctx.fillRect(Math.round(p.x), Math.round(p.y), s, s);
+      }
+    }
+
+    const t0 = performance.now();
+    let last = t0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!visible) return;
+      const t = reduce ? 0 : (now - t0) / 1000;
+      if (!reduce) moveDust(dt, t);
+      ctx.clearRect(0, 0, W, H);
+      const ocx = (fx + FW / 2) * CELL, ocy = (fy + FH * 0.42) * CELL, RS = FW * CELL * 0.6, tilt = -0.32, ct = Math.cos(tilt), sn = Math.sin(tilt);
+      const drawRing = (front) => {
+        for (const p of ring) {
+          const th = p.th + t * p.w;
+          if ((Math.sin(th) > 0) !== front) continue;
+          const ex = Math.cos(th) * p.R * RS, ey = Math.sin(th) * p.R * RS * 0.28;
+          ctx.fillStyle = p.col;
+          ctx.fillRect(Math.round(ocx + ex * ct - ey * sn), Math.round(ocy + ex * sn + ey * ct), p.s, p.s);
+        }
+      };
+
+      // nebula behind everything: slow drift upward, domain-warped, at most 3 dim steps, calmer under the text
+      if (neb === "clouds") {
+        const field = new Float32Array(cols * rows);
+        for (const k of clouds) {
+          if (!reduce) { k.y -= k.vy * dt; k.x += k.vx * dt; }
+          if (k.y < -k.rx - 3) { const i = clouds.indexOf(k); clouds[i] = { rx: 0, ry: 0, x: -999, y: -999 }; Object.assign(k, newCloud(false)); clouds[i] = k; }
+          const c0 = Math.max(0, Math.floor(k.x - k.rx * 1.5)), c1 = Math.min(cols - 1, Math.ceil(k.x + k.rx * 1.5));
+          const r0 = Math.max(0, Math.floor(k.y - k.rx * 1.5)), r1 = Math.min(rows - 1, Math.ceil(k.y + k.rx * 1.5));
+          const cr = Math.cos(k.rot), sr = Math.sin(k.rot);
+          for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+            const ux = c - k.x, uy = r - k.y, dx = (ux * cr + uy * sr) / k.rx, dy = (-ux * sr + uy * cr) / k.ry, q = Math.sqrt(dx * dx + dy * dy);
+            const edge = 1 + 0.7 * (noise(c * 0.09 + k.seed, r * 0.09, t * 0.05) - 0.5) + 0.45 * (noise(c * 0.22 + k.seed, r * 0.22, t * 0.07) - 0.5);
+            const inside = clamp((edge - q) / 0.18, 0, 1);
+            if (inside <= 0) continue;
+            const tex = fbm(c * 0.1 + k.seed, r * 0.1 + t * 0.05, t * 0.05);
+            const v = inside * (0.62 + 0.7 * (tex - 0.45));
+            const i = r * cols + c; if (v > field[i]) field[i] = v;
+          }
+        }
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          if (field[i] <= 0 || light[i] > 0.02) continue;
+          const sx = 1 - clamp((c / cols - 0.26) / 0.2, 0, 1), sy = clamp((r / rows - 0.42) / 0.22, 0, 1);
+          const ramp = (1 - 0.6 * sx * sx * (3 - 2 * sx) * sy * sy * (3 - 2 * sy)) * (1 - clamp(halo[i] * 2.5, 0, 1));
+          const step = Math.round(clamp(field[i], 0, 1) * ramp * 4);
+          if (step > 0) { ctx.fillStyle = NEB[step]; sq(ctx, c * CELL, r * CELL, Math.round(step * 1.75)); }
+        }
+      } else if (neb === "spaced") {
+        for (let r = 0; r < rows; r += 2) for (let c = 0; c < cols; c += 2) {
+          const i = r * cols + c;
+          if (light[i] > 0.02 || halo[i] > 0.05) continue;
+          const wv = noise(c * 0.02, r * 0.02 + t * 0.02, t * 0.03);
+          const n = fbm(c * 0.035 + wv * 1.6, r * 0.035 + t * 0.06 + wv * 0.8, t * 0.04);
+          const ramp = RMIN + (1 - RMIN) * clamp((c / cols - 0.25) / 0.45, 0, 1);
+          const step = Math.round(clamp((n - THR) / 0.3, 0, 1) * ramp * 4);
+          if (step > 0) { const s2 = Math.round(step * 2.25); ctx.fillStyle = NEB[step]; ctx.fillRect(c * CELL + ((2 * CELL - s2) >> 1), r * CELL + ((2 * CELL - s2) >> 1), s2, s2); }
+        }
+      } else if (withNebula) {
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+          const i = r * cols + c;
+          if (light[i] > 0.02 || halo[i] > 0.05) continue;
+          const wv = noise(c * 0.02, r * 0.02 + t * 0.02, t * 0.03);
+          const n = fbm(c * 0.035 + wv * 1.6, r * 0.035 + t * 0.06 + wv * 0.8, t * 0.04);
+          const ramp = RMIN + (1 - RMIN) * clamp((c / cols - 0.25) / 0.45, 0, 1);
+          const step = Math.round(clamp((n - THR) / 0.3, 0, 1) * ramp * 4);
+          if (step > 0) { ctx.fillStyle = NEB[step]; sq(ctx, c * CELL, r * CELL, Math.round(step * 1.75)); }
+        }
+      }
+      drawDust([0, 1], t);
+      drawRing(false);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = r * cols + c, L = light[i], hl = halo[i], x = c * CELL, y = r * CELL;
+        const solid = L > 0.02 || hl > 0.55;
+        if (solid && fadeA[i] > 0) { ctx.globalAlpha = 0.72 * fadeA[i]; ctx.fillStyle = "#0d0d0d"; ctx.fillRect(x, y, CELL, CELL); ctx.globalAlpha = 1; }
+        if (L > 0.02) {
+          const gas = fbm(c * 0.047, r * 0.047 + t * 0.06, t * 0.05);
+          const d = clamp(L * (0.95 + 0.3 * (gas - 0.5)), 0, 1);
+          if (d < 0.04) continue;
+          ctx.globalAlpha = 0.82; ctx.fillStyle = grey(d); sq(ctx, x, y, 1 + Math.round(d * 4)); ctx.globalAlpha = 1;
+        } else if (solid) {
+          continue;
+        } else if (hl > 0.02) {
+          const gas = fbm(c * 0.047, r * 0.047 + t * 0.06, t * 0.05);
+          const step = Math.round(Math.min(0.5, hl * clamp((gas - 0.42) * 2.4, 0, 1) * 1.1) * 4);
+          if (step > 0) { ctx.fillStyle = HALO[step]; sq(ctx, x, y, Math.round(step * 1.25)); }
+        }
+      }
+      drawRing(true);
+      drawDust([2], t);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  for (const cv of document.querySelectorAll("canvas[data-fig]")) {
+    const img = new Image();
+    img.onload = () => start(cv, img);
+    img.src = cv.dataset.fig;
+  }
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const P = new Uint8Array(512), R = new Float32Array(256);
+  { let s = 777; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; for (let i = 0; i < 256; i++) R[i] = rnd(); }
+  const hs = (i, j, k) => R[P[P[P[i & 255] + (j & 255)] + (k & 255)]];
+  function noise(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    const xf = x - xi, yf = y - yi, zf = z - zi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+    const a = hs(xi, yi, zi), b = hs(xi + 1, yi, zi), c = hs(xi, yi + 1, zi), d = hs(xi + 1, yi + 1, zi);
+    const e = hs(xi, yi, zi + 1), f = hs(xi + 1, yi, zi + 1), g = hs(xi, yi + 1, zi + 1), h = hs(xi + 1, yi + 1, zi + 1);
+    const l1 = a + (b - a) * u, l2 = c + (d - c) * u, l3 = e + (f - e) * u, l4 = g + (h - g) * u;
+    const m1 = l1 + (l2 - l1) * v, m2 = l3 + (l4 - l3) * v;
+    return m1 + (m2 - m1) * w;
+  }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sm = (e0, e1, x) => { const k = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+  const edgeFade = (u, w) => sm(0, 0.08, u) * sm(0, 0.12, 1 - u) * sm(0, 0.05, w) * sm(0, 0.2, 1 - w);
+
+  const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+  const CELL = 6, STAGES = 4, STRIKES = 18, WAVE = 0.07;
+  const grey = (d) => d < 0.25 ? "#4a4a47" : d < 0.5 ? "#8a8a84" : d < 0.75 ? "#bdbdb8" : "#ededea";
+
+  function loadImg(src) { return new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.src = src; }); }
+  function sampler(img) {
+    const off = document.createElement("canvas"); off.width = img.naturalWidth; off.height = img.naturalHeight;
+    const o = off.getContext("2d"); o.drawImage(img, 0, 0);
+    const SW = off.width, SH = off.height, px = o.getImageData(0, 0, SW, SH).data;
+    const I = new Float64Array((SW + 1) * (SH + 1));
+    for (let y = 0; y < SH; y++) { let row = 0; for (let x = 0; x < SW; x++) { row += px[(y * SW + x) * 4] / 255; I[(y + 1) * (SW + 1) + x + 1] = I[y * (SW + 1) + x + 1] + row; } }
+    return { SW, SH, area: (x0, y0, x1, y1) => (I[y1 * (SW + 1) + x1] - I[y0 * (SW + 1) + x1] - I[y1 * (SW + 1) + x0] + I[y0 * (SW + 1) + x0]) / Math.max(1, (x1 - x0) * (y1 - y0)) };
+  }
+
+  Promise.all([0, 1, 2, 3].map((k) => loadImg(`/files/carve-g${k}.png`))).then((imgs) => {
+    const S = imgs.map(sampler);
+    for (const cv of document.querySelectorAll("canvas[data-mode]")) run(cv, S);
+  });
+
+  function run(cv, S) {
+    const ctx = cv.getContext("2d");
+    const stage = cv.parentElement, track = stage.parentElement, counter = stage.querySelector(".count");
+    let fadeC; let W, H, cols, rows, L, tau, side, stars, solid, parts = [], q = 0, visible = true;
+    const SW = S[0].SW, SH = S[0].SH;
+
+    function init() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL);
+      let FH = Math.round(rows * 0.95), FW = Math.round(FH * SW / SH);
+      const maxW = Math.round(cols * 0.92); if (FW > maxW) { FW = maxW; FH = Math.round(FW * SH / SW); }
+      const fx = Math.round((cols - FW) / 2), fy = rows - FH;
+      const n = cols * rows;
+      L = [0, 1, 2, 3].map(() => new Float32Array(n)); fadeC = new Float32Array(n);
+      for (let r = 0; r < FH; r++) for (let c = 0; c < FW; c++) {
+        const x0 = Math.floor(c * SW / FW), y0 = Math.floor(r * SH / FH), x1 = Math.ceil((c + 1) * SW / FW), y1 = Math.ceil((r + 1) * SH / FH);
+        const fe = edgeFade((c + 0.5) / FW, (r + 0.5) / FH), idx = (fy + r) * cols + fx + c, drop = hs(c, r, 5) > fe * 1.25;
+        fadeC[idx] = fe;
+        for (let s = 0; s < STAGES; s++) L[s][idx] = drop ? 0 : S[s].area(x0, y0, x1, y1) * fe;
+      }
+      // each transition is a wave: top to bottom, then left to right, then top to bottom, with a ragged front
+      tau = []; side = [];
+      for (let s = 0; s < STAGES - 1; s++) {
+        const t = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const r = (i / cols) | 0, c = i % cols;
+          const pos = s === 1 ? (c - fx) / FW : (r - fy) / FH;
+          t[i] = clamp(pos * 0.85 + 0.075 + (noise(c * 0.053, r * 0.053, s + 1) - 0.5) * 0.3, 0.02, 0.98);
+        }
+        tau.push(t); side.push(new Uint8Array(n));
+      }
+      solid = L.map((Ls) => {
+        const m = new Float32Array(n); for (let i = 0; i < n; i++) m[i] = Ls[i] > 0.03 ? 1 : 0;
+        const tmp = new Float32Array(n), out = new Uint8Array(n), R2 = 3;
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { let a = 0, k = 0; for (let d = -R2; d <= R2; d++) { const cc = c + d; if (cc >= 0 && cc < cols) { a += m[r * cols + cc]; k++; } } tmp[r * cols + c] = a / k; }
+        for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { let a = 0, k = 0; for (let d = -R2; d <= R2; d++) { const rr = r + d; if (rr >= 0 && rr < rows) { a += tmp[rr * cols + c]; k++; } } const i = r * cols + c; out[i] = m[i] || a / k > 0.5 ? 1 : 0; }
+        return out;
+      });
+      stars = [];
+      for (let i = 0; i < 120; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, ph: Math.random() * 7, f: 0.5 + Math.random() * 1.4 });
+    }
+    init(); addEventListener("resize", init);
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(cv);
+
+    function target() {
+      const rect = track.getBoundingClientRect();
+      const p = clamp(-rect.top / Math.max(1, rect.height - stage.offsetHeight), 0, 1);
+      return clamp((p - 0.01) / 0.87, 0, 1) * (STAGES - 1);
+    }
+
+    let last = performance.now();
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!visible) return;
+      const goal = target();
+      q += (goal - q) * (reduce ? 1 : Math.min(1, dt * 8));
+      if (Math.abs(goal - q) < 0.0005) q = goal;
+      counter.innerHTML = `Golpe <b>${String(Math.min(STRIKES, Math.floor(q / (STAGES - 1) * STRIKES + 1e-6))).padStart(2, "0")}</b> <span>/ ${STRIKES}</span>`;
+
+      const t = now / 1000;
+      ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const s = Math.min(STAGES - 2, Math.floor(q)), u = q - s;
+      const A = L[s], B = L[s + 1], T = tau[s], SD = side[s], SA = solid[s], SB = solid[s + 1];
+      for (let i = 0; i < cols * rows; i++) {
+        if (!SA[i] && !SB[i]) continue;
+        const m = q >= STAGES - 1 ? 1 : smooth(T[i] - WAVE, T[i] + WAVE, u);
+        let d = Math.min(1, (A[i] + (B[i] - A[i]) * m) * 0.98);
+        const r = (i / cols) | 0, c = i % cols;
+        if ((m < 0.5 ? SA[i] : SB[i]) && fadeC[i] > 0) { ctx.globalAlpha = 0.72 * fadeC[i]; ctx.fillStyle = "#0d0d0d"; ctx.fillRect(c * CELL, r * CELL, CELL, CELL); ctx.globalAlpha = 1; }
+        // chips where stone leaves, as the wave passes forward
+        const now1 = m > 0.5 ? 1 : 0;
+        if (now1 !== SD[i]) {
+          if (now1 && !reduce && A[i] > 0.03 && B[i] <= 0.03 && hs(i, i >> 8, s) < 0.14) {
+            const sp = 40 + Math.random() * 110, ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+            parts.push({ x: c * CELL + 3, y: r * CELL + 3, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 0, max: 0.8 + Math.random() * 0.7, s: 2 + Math.floor(Math.random() * 3) });
+          }
+          SD[i] = now1;
+        }
+        // the cutting edge: cells mid-transition catch the light
+        const edge = m > 0.12 && m < 0.88 && Math.abs(B[i] - A[i]) > 0.12;
+        if (edge) d = Math.max(d, 0.8);
+        if (d < 0.05) continue;
+        const sz = 1 + Math.round(d * 4);
+        ctx.globalAlpha = 0.82; ctx.fillStyle = edge ? "#ededea" : grey(d);
+        ctx.fillRect(c * CELL + ((CELL - sz) >> 1), r * CELL + ((CELL - sz) >> 1), sz, sz); ctx.globalAlpha = 1;
+      }
+      for (const p of parts) {
+        p.life += dt; p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        const f = p.life / p.max;
+        ctx.fillStyle = f < 0.15 ? "#ededea" : f < 0.6 ? "#a3a39e" : "#6e6e6a";
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+      }
+      parts = parts.filter((p) => p.life < p.max && p.y < H + 10);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const P = new Uint8Array(512), R = new Float32Array(256);
+  { let s = 1337; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) P[i] = p[i & 255]; for (let i = 0; i < 256; i++) R[i] = rnd(); }
+  const hs = (i, j, k) => R[P[P[P[i & 255] + (j & 255)] + (k & 255)]];
+  function noise(x, y, z) {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    const xf = x - xi, yf = y - yi, zf = z - zi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+    const a = hs(xi, yi, zi), b = hs(xi + 1, yi, zi), c = hs(xi, yi + 1, zi), d = hs(xi + 1, yi + 1, zi);
+    const e = hs(xi, yi, zi + 1), f = hs(xi + 1, yi, zi + 1), g = hs(xi, yi + 1, zi + 1), h = hs(xi + 1, yi + 1, zi + 1);
+    const l1 = a + (b - a) * u, l2 = c + (d - c) * u, l3 = e + (f - e) * u, l4 = g + (h - g) * u;
+    const m1 = l1 + (l2 - l1) * v, m2 = l3 + (l4 - l3) * v;
+    return m1 + (m2 - m1) * w;
+  }
+  function fbm(x, y, z) { return (noise(x, y, z) * 0.5 + noise(x * 2.03, y * 2.03, z * 2.03) * 0.25 + noise(x * 4.1, y * 4.1, z * 4.1) * 0.125) / 0.875; }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const CELL = 6, NEB = ["#0d0d0d", "#222221", "#2e2e2c", "#3a3a38", "#4a4a47"];
+  const box = document.getElementById("cosmos"), cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
+  let el = box.parentElement; while (el && el !== document.body && !/(auto|scroll)/.test(getComputedStyle(el).overflowY)) el = el.parentElement;
+  const scroller = el && el !== document.body ? el : null;
+  const scrollTop = () => scroller ? scroller.scrollTop : window.scrollY;
+  const viewH = () => scroller ? scroller.clientHeight : innerHeight;
+  let W, H, cols, rows, clouds = [], dust = [], stars = [];
+
+  function newCloud(where) {
+    let best = null;
+    for (let tries = 0; tries < 30; tries++) {
+      const rx = 19.5 + Math.pow(Math.random(), 1.2) * 22.5, ry = rx * (0.5 + Math.random() * 0.5);
+      const y = where === "any" ? Math.random() * rows : where === "below" ? rows + rx + Math.random() * 18 : -rx - Math.random() * 18;
+      const k = { rx, ry, rot: Math.random() * Math.PI, x: Math.random() * cols, y, vy: 0.38 + Math.random() * 0.75, vx: (Math.random() - 0.5) * 0.6, seed: Math.random() * 100 };
+      if (clouds.every((o) => Math.hypot(o.x - k.x, (o.y - k.y) * 1.2) > (o.rx + k.rx) * 0.85)) return k;
+      best = k;
+    }
+    return best;
+  }
+  function init() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const h = viewH(); box.style.height = h + "px"; box.style.marginBottom = -h + "px";
+    W = cv.clientWidth; H = h; cv.width = W * dpr; cv.height = H * dpr;
+    cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL);
+    clouds = []; for (let i = 0; i < 7; i++) clouds.push(newCloud("any"));
+    dust = []; for (let i = 0; i < 1100; i++) { const z = Math.random(); dust.push({ x: Math.random() * W, y: Math.random() * H, depth: z < 0.6 ? 0 : z < 0.9 ? 1 : 2, ph: Math.random() * 7, f: 0.5 + Math.random() * 1.5 }); }
+    stars = []; for (let i = 0; i < 240; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, ph: Math.random() * 7, f: 0.4 + Math.random() * 1.4 });
+  }
+  init(); addEventListener("resize", init);
+
+  const SPEED = [7, 14, 24], SIZE = [1, 2, 2], COL = ["#3a3a38", "#6e6e6a", "#bdbdb8"], PAR = [0.35, 0.55, 0.8];
+  let last = performance.now(), lastTop = scrollTop();
+  function frame(now) {
+    requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const t = reduce ? 0 : now / 1000;
+    const top = scrollTop(), dy = top - lastTop; lastTop = top;
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+    ctx.fillStyle = "#0d0d0d"; ctx.fillRect(0, 0, W, H);
+    // stars: farthest, slowest parallax
+    for (const s of stars) {
+      s.y -= dy * 0.15; if (s.y < -2) s.y += H + 4; else if (s.y > H + 2) s.y -= H + 4;
+      const tw = 0.5 + 0.5 * Math.sin(t * s.f + s.ph);
+      ctx.fillStyle = tw > 0.8 ? "#ededea" : tw > 0.5 ? "#6e6e6a" : "#2e2e2c"; ctx.fillRect(s.x | 0, s.y | 0, tw > 0.8 ? 2 : 1, tw > 0.8 ? 2 : 1);
+    }
+    // clouds: drift up, parallax with scroll, recycle on the other side
+    const field = new Float32Array(cols * rows);
+    for (let n = 0; n < clouds.length; n++) {
+      const k = clouds[n];
+      k.y -= (reduce ? 0 : k.vy * dt) + dy * 0.3 / CELL; k.x += reduce ? 0 : k.vx * dt;
+      if (k.y < -k.rx - 21) clouds[n] = Object.assign(k, newCloud("below"));
+      else if (k.y > rows + k.rx + 21) clouds[n] = Object.assign(k, newCloud("above"));
+      const c0 = Math.max(0, Math.floor(k.x - k.rx * 1.5)), c1 = Math.min(cols - 1, Math.ceil(k.x + k.rx * 1.5));
+      const r0 = Math.max(0, Math.floor(k.y - k.rx * 1.5)), r1 = Math.min(rows - 1, Math.ceil(k.y + k.rx * 1.5));
+      const cr = Math.cos(k.rot), sr = Math.sin(k.rot);
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+        const ux = c - k.x, uy = r - k.y, dx = (ux * cr + uy * sr) / k.rx, dy2 = (-ux * sr + uy * cr) / k.ry, q = Math.sqrt(dx * dx + dy2 * dy2);
+        const edge = 1 + 0.7 * (noise(c * 0.06 + k.seed, r * 0.06, t * 0.05) - 0.5) + 0.45 * (noise(c * 0.147 + k.seed, r * 0.147, t * 0.07) - 0.5);
+        const inside = clamp((edge - q) / 0.18, 0, 1); if (inside <= 0) continue;
+        const v = inside * (0.62 + 0.7 * (fbm(c * 0.067 + k.seed, r * 0.067 + t * 0.033, t * 0.05) - 0.45));
+        const i = r * cols + c; if (v > field[i]) field[i] = v;
+      }
+    }
+    for (let i = 0; i < field.length; i++) {
+      const step = Math.round(clamp(field[i], 0, 1) * 4); if (step <= 0) continue;
+      const r = (i / cols) | 0, c = i % cols, s = Math.round(step * 1.25);
+      ctx.fillStyle = NEB[step]; ctx.fillRect(c * CELL + ((CELL - s) >> 1), r * CELL + ((CELL - s) >> 1), s, s);
+    }
+    // dust: flowing currents, rising, parallax by depth
+    for (const p of dust) {
+      if (!reduce) { const a = noise(p.x * 0.0035, p.y * 0.0035, t * 0.04) * Math.PI * 4, sp = SPEED[p.depth]; p.x += Math.cos(a) * sp * 0.8 * dt; p.y += (Math.sin(a) * sp * 0.8 - sp * 0.55) * dt; }
+      p.y -= dy * PAR[p.depth];
+      if (p.y < -4) { p.y += H + 8; p.x = Math.random() * W; } else if (p.y > H + 4) { p.y -= H + 8; p.x = Math.random() * W; }
+      if (p.x < -4) p.x = W + 4; else if (p.x > W + 4) p.x = -4;
+      let col = COL[p.depth], s = SIZE[p.depth];
+      if (p.depth === 2) { const tw = 0.5 + 0.5 * Math.sin(now / 1000 * p.f + p.ph); col = tw > 0.6 ? "#ededea" : "#8a8a84"; s = tw > 0.6 ? 3 : 2; }
+      ctx.fillStyle = col; ctx.fillRect(Math.round(p.x), Math.round(p.y), s, s);
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
